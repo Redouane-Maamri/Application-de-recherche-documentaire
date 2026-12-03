@@ -1,0 +1,35 @@
+[project]
+name = "documind-ai"
+version = "0.3.0"
+description = "Local document classification and question answering (RAG) with Ollama"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = [".venv", "chroma_db", "chroma_eval"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
+files = ["src", "evaluation", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["src", "evaluation", "scripts"]
+omit = ["*/__init__.py"]
+
+[tool.coverage.report]
+show_missing = false
+skip_empty = true
+
+[tool.ruff.lint.per-file-ignores]
+# Environment variables must be set before importing src.* (isolated eval index).
+"evaluation/run_rag.py" = ["E402"]
