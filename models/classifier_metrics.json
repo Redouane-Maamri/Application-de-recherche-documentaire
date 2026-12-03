@@ -1,19 +1,136 @@
 {
-    "model": "TF-IDF + Logistic Regression",
-    "documents": 7,
-    "categories": {
-        "academic": 3,
-        "technical": 2,
-        "business": 2
+  "trained_at": "2026-12-03T19:38:14+00:00",
+  "selected_model": "embed_logreg",
+  "selected_label": "nomic-embed-text embeddings + Logistic Regression",
+  "documents": 7,
+  "segments": 32,
+  "categories": {
+    "academic": 3,
+    "technical": 2,
+    "business": 2
+  },
+  "evaluation_scheme": "leave-one-document-out",
+  "cross_validation": {
+    "macro_f1": 0.8412698412698413,
+    "macro_f1_std": 0.0,
+    "accuracy": 0.8571428571428571,
+    "per_class": {
+      "academic": {
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571,
+        "support": 3
+      },
+      "business": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2
+      },
+      "technical": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "support": 2
+      }
     },
-    "cross_validation": {
-        "method": "StratifiedKFold",
-        "folds": 2,
-        "f1_macro_scores": [
-            1.0,
-            1.0
-        ],
-        "mean_f1_macro": 1.0
+    "confusion_matrix": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "labels": [
+      "academic",
+      "business",
+      "technical"
+    ],
+    "misclassified": [
+      {
+        "filename": "6 AI Engineering Projects You Should Build — Instagram Carousel.pdf",
+        "true": "technical",
+        "predicted": "academic",
+        "confidence": 0.35
+      }
+    ]
+  },
+  "holdout": null,
+  "uncertainty_threshold": 0.383,
+  "comparison": {
+    "dummy": {
+      "label": "Baseline: class prior (no learning)",
+      "macro_f1": 0.19999999999999998,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.42857142857142855
     },
-    "warning": "Very small dataset. Results are preliminary and do not demonstrate reliable real-world performance."
+    "tfidf_logreg": {
+      "label": "TF-IDF + Logistic Regression",
+      "macro_f1": 0.7222222222222222,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.7142857142857143
+    },
+    "tfidf_nb": {
+      "label": "TF-IDF + Complement Naive Bayes",
+      "macro_f1": 0.48888888888888893,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.5714285714285714
+    },
+    "tfidf_linearsvc": {
+      "label": "TF-IDF + Linear SVM",
+      "macro_f1": 0.7222222222222222,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.7142857142857143
+    },
+    "embed_logreg": {
+      "label": "nomic-embed-text embeddings + Logistic Regression",
+      "macro_f1": 0.8412698412698413,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8571428571428571
+    }
+  },
+  "external_check": [
+    {
+      "filename": "aquasense_manual_en.pdf",
+      "true_category": "technical",
+      "in_trained_classes": true,
+      "predicted": "uncertain",
+      "confidence": 0.34,
+      "correct": false
+    },
+    {
+      "filename": "ml_course_notes_fr.pdf",
+      "true_category": "academic",
+      "in_trained_classes": true,
+      "predicted": "academic",
+      "confidence": 0.397,
+      "correct": true
+    },
+    {
+      "filename": "nordatech_q3_2026_report_en.pdf",
+      "true_category": "business",
+      "in_trained_classes": true,
+      "predicted": "uncertain",
+      "confidence": 0.38,
+      "correct": false
+    },
+    {
+      "filename": "politique_teletravail_fr.pdf",
+      "true_category": "administrative",
+      "in_trained_classes": false,
+      "predicted": "uncertain",
+      "confidence": 0.346,
+      "correct": true
+    }
+  ]
 }
