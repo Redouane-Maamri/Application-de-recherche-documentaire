@@ -35,7 +35,7 @@ docker compose up --build
 ```
 
 Open <http://localhost:8501>. The first start pulls `qwen2.5:3b` (~1.9 GB) and `nomic-embed-text`
-(~270 MB) into a persistent volume. Then click **Load demo documents** on the Assistant page.
+(~270 MB) into a persistent volume. Then click **Try with examples** on the Ask page.
 
 On macOS, Docker cannot use the Apple GPU, so generation is faster with the native Ollama app:
 
