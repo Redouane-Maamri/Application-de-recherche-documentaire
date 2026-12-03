@@ -77,12 +77,12 @@ figcaption .label { font-variant: small-caps; }
 .code .caption { text-align: center; font-size: 9.5pt; margin-top: 4pt; }
 
 /* Table of contents */
-.toc h1 { margin-top: 6pt; margin-bottom: 10pt; }
-.toc .entry { display: flex; align-items: baseline; font-size: 10pt; margin: 2.5pt 0; }
+.toc h1 { margin-top: 4pt; margin-bottom: 6pt; }
+.toc .entry { display: flex; align-items: baseline; font-size: 9.5pt; margin: 1pt 0; }
 .toc .entry .t { flex: 0 1 auto; padding-right: 4pt; }
 .toc .entry .dots { flex: 1 1 auto; border-bottom: 1pt dotted #000; margin: 0 4pt 3pt 4pt; }
 .toc .entry .p { flex: 0 0 auto; min-width: 1.5em; text-align: right; }
-.toc .lvl1 { font-weight: bold; margin-top: 9pt; }
+.toc .lvl1 { font-weight: bold; margin-top: 4.5pt; }
 .toc .lvl1 .dots { border: none; }
 .toc .lvl2 { padding-left: 1.6em; }
 .toc .lvl2 .n { display: inline-block; min-width: 2.4em; }
