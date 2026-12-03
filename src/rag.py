@@ -201,8 +201,8 @@ def answer_question(
         if truncated:
             last = used[-1]
             answer += (
-                f"\n\n_Note: only part of the document fit in the model context "
-                f"(up to {last['source']}, page {last['page']})._"
+                f"\n\n_Note: this document is long, so this answer only covers it "
+                f"up to page {last['page']}._"
             )
 
         result = {

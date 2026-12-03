@@ -11,13 +11,20 @@ paid API, and documents never leave the machine.
 
 ## Features
 
-| Area | What it does |
+The interface has two pages, designed for non-technical users:
+
+| Page | What the user can do |
 |---|---|
-| **Assistant** | Questions in French or English; answers stream live; citations `[Source: file, page N]` with the cited passages; filter by document and by category; says when the answer is not in the documents |
-| **Library** | Upload with validation (PDF only, 25 MB, 500 pages, safe names, duplicate detection by SHA-256); automatic classification; correct a category; delete; rebuild the index |
-| **Classifier** | Predicts academic / technical / business / administrative / legal, or **uncertain** when confidence is too low; model comparison, confusion matrix, add training documents and retrain from the interface |
-| **Evaluation** | Measured results of the RAG pipeline on 30 reference questions, run comparison, failed cases |
-| **Guardrails** | Passages treated as untrusted data (prompt-injection rule), relevance threshold before calling the LLM, context budget, JSONL audit log of every question, upload, correction and deletion |
+| **Ask** | Ask questions in French or English; the answer appears live and lists its **sources** (file and page, with the passage); restrict the search to some documents or document types; DocuMind says so when the answer is not in the documents |
+| **My documents** | Add PDFs (checked automatically: PDF only, 25 MB max, duplicates refused); each document is **sorted by type** (academic, technical, business, administrative, legal, or uncategorized); search, change a type, delete |
+
+Behind the interface: grounded answers with citations, a relevance threshold before calling the LLM,
+passages treated as untrusted data (prompt-injection rule), and a JSONL audit log of every question,
+upload, correction and deletion.
+
+For the project defence, two technical pages are kept out of the menu but reachable by URL:
+`/classifier` (model comparison, confusion matrix, training data, retraining, index maintenance) and
+`/evaluation` (measured RAG results and run comparison).
 
 ## Quick start
 
@@ -163,7 +170,7 @@ python -m src.classifier.train            # compare models, write results/classi
 
 ```
 app.py                     Streamlit entry point (navigation)
-ui/                        Pages: assistant, library, classifier_page, evaluation; shared components
+ui/                        Pages: assistant (Ask), library (My documents), hidden classifier and evaluation pages
 src/
   documind/config.py       All settings, from environment variables (see .env.example)
   documind/registry.py     SQLite registry of indexed documents

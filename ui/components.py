@@ -33,6 +33,15 @@ CATEGORY_HEX = {
     "administrative": "#7C3AED", "legal": "#DC2626", "uncertain": "#9CA3AF",
     "unclassified": "#D1D5DB",
 }
+CATEGORY_LABELS = {
+    "academic": "Academic",
+    "technical": "Technical",
+    "business": "Business",
+    "administrative": "Administrative",
+    "legal": "Legal",
+    "uncertain": "Uncategorized",
+    "unclassified": "Uncategorized",
+}
 SAMPLE_DIR = PROJECT_ROOT / "data/sample"
 RESULTS_DIR = PROJECT_ROOT / "results/eval"
 CLASSIFIER_METRICS = PROJECT_ROOT / "models/classifier_metrics.json"
@@ -60,11 +69,13 @@ def page_header(title: str, subtitle: str) -> None:
                 unsafe_allow_html=True)
 
 
-def category_badge(category: str, confidence: float | None = None) -> None:
-    label = category.title()
-    if confidence is not None:
-        label += f" · {confidence:.0%}"
-    st.badge(label, icon=CATEGORY_ICONS.get(category), color=CATEGORY_COLORS.get(category, "gray"))  # type: ignore[arg-type]
+def category_label(category: str) -> str:
+    return CATEGORY_LABELS.get(category, category.title())
+
+
+def category_badge(category: str) -> None:
+    st.badge(category_label(category), icon=CATEGORY_ICONS.get(category),
+             color=CATEGORY_COLORS.get(category, "gray"))  # type: ignore[arg-type]
 
 
 def human_size(num_bytes: int) -> str:
@@ -94,17 +105,12 @@ def ollama_status() -> dict:
 
 
 def sidebar_status() -> None:
-    status = ollama_status()
     with st.sidebar:
-        st.markdown("### 📚 DocuMind AI")
-        st.caption("Local document intelligence — your files never leave this machine.")
-        if status["ok"]:
-            st.success(status["message"], icon=":material/check_circle:")
-        else:
-            st.error(status["message"], icon=":material/error:")
-            for model in status["missing"]:
-                st.code(f"ollama pull {model}", language="bash")
-        st.caption(f"LLM `{settings.chat_model}` · embeddings `{settings.embed_model}`")
+        st.markdown("### 📚 DocuMind")
+        st.caption("Ask questions about your PDFs. Your files stay on this computer.")
+    if not ollama_status()["ok"]:
+        st.warning("The AI assistant is not available right now. Please start Ollama, then reload "
+                   "the page.", icon=":material/power_off:")
 
 
 def load_json(path: Path) -> dict | None:
