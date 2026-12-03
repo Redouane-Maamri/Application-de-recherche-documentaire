@@ -79,6 +79,35 @@ streamlit run app.py
 
 Generated files (`chroma_db/`, `models/*.joblib`, `data/training/processed_documents.csv`) and uploaded documents (`data/documents/`) are local only and are not committed. Never commit personal documents.
 
+## Evaluation
+
+DocuMind is evaluated on a reproducible test set:
+
+- **Sample corpus** — 4 synthetic, fictional PDFs (FR/EN, 14 pages) in `data/sample/`, generated from Markdown so every fact has a known page. See [data/sample/README.md](data/sample/README.md).
+- **Golden questions** — 30 questions in `data/eval/questions.jsonl`: factual (14), filtered to one document (4), multi-passage (4), cross-document (3) and unanswerable (5), each with the expected document/page and the facts the answer must contain.
+- **Distractors** — the training PDFs are indexed too, so retrieval has to pick the right passages among ~630 chunks.
+
+```bash
+python -m evaluation.run_rag --tag baseline      # full run → results/eval/baseline.{json,md}
+python -m evaluation.run_rag --retrieval-only    # retrieval metrics only, no LLM (fast)
+python -m evaluation.run_rag --sample 3          # 3 random cases, printed (live demo)
+python -m evaluation.run_rag --tag baseline --rescore   # re-apply metrics to saved answers, no LLM
+```
+
+The harness uses its own Chroma index (`chroma_eval/`); the application database is never touched.
+
+| Metric | Definition |
+|---|---|
+| Recall@k | Share of expected (document, page) locations found in the top-k retrieved chunks |
+| MRR | Mean of 1 / rank of the first relevant chunk |
+| Answer accuracy | Answerable questions whose answer contains every expected fact, without refusing |
+| Citation accuracy | Answers that cite an expected `[Source: file, page N]` |
+| False refusals | Answerable questions the model refused to answer |
+| Correct abstentions | Unanswerable questions where the model said the information is not available |
+| Latency | Wall-clock time of `answer_question` (retrieval + generation) |
+
+Fact matching and refusal detection are keyword heuristics; every answer is stored in the JSON report for manual review.
+
 ## Project Architecture
 
 The application is organized around two complementary processing components:
