@@ -44,3 +44,7 @@ chroma_eval/
 
 # Local tool settings
 .claude/
+
+# Report build intermediates
+docs/rapport/source/body.built.html
+docs/rapport/source/*.pdf
