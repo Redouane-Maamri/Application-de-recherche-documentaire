@@ -95,6 +95,7 @@ def store_chunks(chunks: list[dict]) -> int:
             "source": item["source"],
             "page": item["page"],
             "chunk_index": item["chunk_index"],
+            "category": item.get("category") or "unclassified",
         }
         for item in chunks
     ]
@@ -140,12 +141,46 @@ def diversify(passages: list[dict], k: int, max_per_source: int) -> list[dict]:
     return (selected + overflow)[:k]
 
 
+def build_where(
+    source: str | list[str] | None = None,
+    categories: list[str] | None = None,
+) -> dict | None:
+    """Chroma metadata filter for the selected documents and categories."""
+    clauses: list[dict] = []
+    if isinstance(source, str):
+        clauses.append({"source": source})
+    elif source:
+        clauses.append({"source": {"$in": list(source)}})
+    if categories:
+        clauses.append({"category": {"$in": list(categories)}})
+    if not clauses:
+        return None
+    return clauses[0] if len(clauses) == 1 else {"$and": clauses}
+
+
+def delete_source(source: str) -> None:
+    """Remove every chunk of one document from the index."""
+    get_collection().delete(where={"source": source})
+
+
+def set_category(source: str, category: str) -> int:
+    """Update the category stored on every chunk of one document."""
+    collection = get_collection()
+    data = collection.get(where={"source": source}, include=["metadatas"])
+    if not data["ids"]:
+        return 0
+    metadatas = [{**meta, "category": category} for meta in data["metadatas"]]
+    collection.update(ids=data["ids"], metadatas=metadatas)
+    return len(data["ids"])
+
+
 def search_chunks(
     question: str,
     n_results: int | None = None,
     source: str | list[str] | None = None,
+    categories: list[str] | None = None,
 ) -> list[dict]:
-    """Retrieve relevant passages, optionally restricted to some PDFs."""
+    """Retrieve relevant passages, optionally restricted to documents/categories."""
     collection = get_collection()
 
     if collection.count() == 0:
@@ -160,10 +195,9 @@ def search_chunks(
         "include": ["documents", "metadatas", "distances"],
     }
 
-    if isinstance(source, str):
-        query_args["where"] = {"source": source}
-    elif source:
-        query_args["where"] = {"source": {"$in": list(source)}}
+    where = build_where(source, categories)
+    if where:
+        query_args["where"] = where
 
     results = collection.query(**query_args)
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import time
+from collections.abc import Callable
 
 import ollama
 
@@ -96,6 +97,29 @@ def resolve_citations(answer: str, passages: list[dict]) -> tuple[str, list[dict
     return _NUMBER_CITATION_RE.sub(replace, answer), cited
 
 
+def _generate(context: str, question: str, on_token: Callable[[str], None] | None) -> str:
+    messages = [
+        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "user", "content": f"<documents>\n{context}\n</documents>\n\nQUESTION: {question}"},
+    ]
+    options = {"num_ctx": settings.num_ctx, "temperature": settings.temperature}
+
+    if on_token is None:
+        response = call_ollama(ollama.chat, model=settings.chat_model, messages=messages, options=options)
+        return response.message.content
+
+    text = ""
+    stream = call_ollama(ollama.chat, model=settings.chat_model, messages=messages,
+                         options=options, stream=True)
+    try:
+        for part in stream:
+            text += part.message.content or ""
+            on_token(text)
+    except ConnectionError as exc:
+        raise ConnectionError("Connection to Ollama lost during generation.") from exc
+    return text
+
+
 def _public(passage: dict) -> dict:
     return {
         "source": passage["source"],
@@ -109,7 +133,14 @@ def answer_question(
     question: str,
     n_results: int | None = None,
     source: str | list[str] | None = None,
+    categories: list[str] | None = None,
+    on_token: Callable[[str], None] | None = None,
 ) -> dict:
+    """Answer a question from the indexed documents.
+
+    ``on_token`` (optional) receives the partial answer while it is generated,
+    so the interface can display it progressively.
+    """
     question = question.strip()
 
     if not question:
@@ -138,7 +169,7 @@ def answer_question(
             key=lambda p: (p["page"], p["chunk_index"]),
         )
     else:
-        passages = search_chunks(question, n_results=n_results, source=source)
+        passages = search_chunks(question, n_results=n_results, source=source, categories=categories)
 
     best_distance = min(
         (p["distance"] for p in passages if p.get("distance") is not None),
@@ -164,23 +195,8 @@ def answer_question(
     else:
         context, used, truncated = build_context(passages, settings.max_context_chars)
 
-        response = call_ollama(
-            ollama.chat,
-            model=settings.chat_model,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {
-                    "role": "user",
-                    "content": (
-                        f"<documents>\n{context}\n</documents>\n\n"
-                        f"QUESTION: {question}"
-                    ),
-                },
-            ],
-            options={"num_ctx": settings.num_ctx, "temperature": settings.temperature},
-        )
-
-        answer, cited = resolve_citations(response.message.content, used)
+        raw_answer = _generate(context, question, on_token)
+        answer, cited = resolve_citations(raw_answer, used)
         cited_passages = cited
         if truncated:
             last = used[-1]
@@ -204,6 +220,7 @@ def answer_question(
         "queries",
         question=question,
         source_filter=source,
+        categories=categories,
         exhaustive=exhaustive,
         retrieved=[(p["source"], p["page"], p.get("distance")) for p in passages[:10]],
         best_distance=best_distance,
