@@ -36,6 +36,15 @@ _EXHAUSTIVE_RE = re.compile(
     r"\b(all|every|list|tous|toutes|chaque|liste[rz]?|enumerate|énumère[rz]?)\b",
     re.IGNORECASE,
 )
+# Overview questions ("what does it talk about", "summarize", "de quoi parle ...")
+# need the document read from the start, not one similar passage.
+_SUMMARY_RE = re.compile(
+    r"talks? about|is (it|this|that) about|about (this|the|that) (doc|document|file|pdf)|"
+    r"summar|r[ée]sum|overview|main (points|ideas|topics)|key points|"
+    r"de quoi (parle|traite)|parle de quoi|points? cl[ée]s|sujet (du|de ce) (document|fichier)|"
+    r"what is (this|that|the) (doc|document|file|pdf)\b",
+    re.IGNORECASE,
+)
 _FRENCH_HINT_RE = re.compile(
     r"[éèêàùçôî]|\b(quel|quelle|quels|quelles|comment|pourquoi|combien|est-ce|"
     r"le|la|les|des|du|une)\b",
@@ -49,6 +58,10 @@ NOT_FOUND_FR = "Je n'ai pas trouvé cette information dans les documents indexé
 
 def is_exhaustive_request(question: str) -> bool:
     return bool(_EXHAUSTIVE_RE.search(question))
+
+
+def is_summary_request(question: str) -> bool:
+    return bool(_SUMMARY_RE.search(question))
 
 
 def not_found_message(question: str) -> str:
@@ -147,7 +160,10 @@ def answer_question(
         raise ValueError("Please enter a question.")
 
     started = time.perf_counter()
-    exhaustive = isinstance(source, str) and is_exhaustive_request(question)
+    # One selected document + an inventory or overview question: read it in page order.
+    exhaustive = isinstance(source, str) and (
+        is_exhaustive_request(question) or is_summary_request(question)
+    )
 
     if exhaustive:
         # Inventory questions on one document: read it in page order.
@@ -175,8 +191,11 @@ def answer_question(
         (p["distance"] for p in passages if p.get("distance") is not None),
         default=None,
     )
+    # The relevance threshold only guards searches over all documents: when the
+    # user picked the documents, the model reads them and says if the answer is missing.
     abstained = not passages or (
         not exhaustive
+        and not source
         and settings.max_distance > 0
         and best_distance is not None
         and best_distance > settings.max_distance

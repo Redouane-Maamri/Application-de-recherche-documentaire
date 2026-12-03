@@ -91,3 +91,38 @@ def test_answer_question_abstains_without_llm_when_passages_are_far(fake_backend
 def test_answer_question_rejects_empty_question():
     with pytest.raises(ValueError):
         rag.answer_question("   ")
+
+
+@pytest.mark.parametrize("question, expected", [
+    ("what that doc talks about", True),
+    ("Summarize this file", True),
+    ("De quoi parle ce document ?", True),
+    ("Quels sont les points clés ?", True),
+    ("What is the price of the AquaSense 300?", False),
+    ("How do I install the sensor?", False),
+])
+def test_summary_detection(question, expected):
+    assert rag.is_summary_request(question) is expected
+
+
+def test_threshold_does_not_block_a_selected_document(fake_backend, monkeypatch):
+    # Regression: a general question on a chosen document was refused
+    # because no single passage was close enough.
+    monkeypatch.setattr(rag, "settings", rag.settings.__class__(max_distance=0.1))
+    result = rag.answer_question("Which colour is the sensor?", source=["manual.pdf"])
+    assert not result["abstained"] and fake_backend["chat"] == 1
+
+
+def test_summary_of_one_document_reads_it_in_page_order(fake_backend, monkeypatch):
+    class FakeCollection:
+        def get(self, where, include):
+            assert where == {"source": "manual.pdf"}
+            return {"documents": ["Page two text.", "Page one text."],
+                    "metadatas": [{"source": "manual.pdf", "page": 2, "chunk_index": 0},
+                                  {"source": "manual.pdf", "page": 1, "chunk_index": 0}]}
+
+    monkeypatch.setattr(rag, "get_collection", lambda: FakeCollection())
+    result = rag.answer_question("What does this document talk about?", source="manual.pdf")
+    context = fake_backend["messages"][1]["content"]
+    assert context.index("Page one text.") < context.index("Page two text.")
+    assert [s["page"] for s in result["sources"]] == [1, 2]
