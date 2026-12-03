@@ -77,9 +77,19 @@ class Settings:
     max_file_mb: int = field(default_factory=lambda: _env_int("DOCUMIND_MAX_FILE_MB", 25))
     max_pages: int = field(default_factory=lambda: _env_int("DOCUMIND_MAX_PAGES", 500))
 
+    # Uploaded documents and the document registry (metadata, categories)
+    documents_dir: Path = field(default_factory=lambda: Path(
+        _env_str("DOCUMIND_DOCUMENTS_DIR", str(PROJECT_ROOT / "data/documents"))))
+
     # Audit log (JSON lines)
     log_dir: Path = field(default_factory=lambda: Path(
         _env_str("DOCUMIND_LOG_DIR", str(PROJECT_ROOT / "logs"))))
+
+
+    @property
+    def registry_path(self) -> Path:
+        # Lives next to the vector index so both are persisted (and reset) together.
+        return self.chroma_path / "registry.sqlite3"
 
 
 settings = Settings()
