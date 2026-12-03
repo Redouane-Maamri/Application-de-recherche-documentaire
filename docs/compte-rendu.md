@@ -62,7 +62,7 @@ Retrouver une information précise dans plusieurs PDF (cours, rapports, manuels,
 
 | Indicateur | L2 (baseline) | L3 | Évolution |
 |---|---|---|---|
-| Exactitude globale | 90 % | **97 %** | +7 pts |
+| Exactitude globale (3 exécutions) | 90 % | **93–97 %** | +3 à +7 pts |
 | Exactitude (questions avec réponse) | 88 % | **96 %** | +8 pts |
 | Exactitude des citations (fichier et page) | 16 % | **64–76 %** | +48 à +60 pts |
 | Refus à tort | 12 % | **0 %** | −12 pts |
@@ -100,7 +100,7 @@ Retrouver une information précise dans plusieurs PDF (cours, rapports, manuels,
 
 ### 3.3 Qualité logicielle
 
-72 tests automatisés (unitaires, intégration sur une vraie base ChromaDB avec embeddings simulés, interface avec Streamlit AppTest), couverture mesurée de 66 %, typage vérifié par mypy, lint par ruff. L'image Docker (1,2 Go) a été construite et testée : application saine, import d'un PDF et réponse correcte via Ollama.
+78 tests automatisés (unitaires, intégration sur une vraie base ChromaDB avec embeddings simulés, interface avec Streamlit AppTest), couverture mesurée de 66 %, typage vérifié par mypy, lint par ruff. L'image Docker (1,2 Go) a été construite et testée : application saine, import d'un PDF et réponse correcte via Ollama.
 
 ---
 

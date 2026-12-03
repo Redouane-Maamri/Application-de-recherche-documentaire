@@ -108,8 +108,8 @@ Fictional FR/EN corpus (4 PDFs, 14 pages) plus 7 distractor PDFs, 633 chunks. Fu
 
 | Metric | Baseline | Current | Change |
 |---|---|---|---|
-| Overall accuracy | 90% | **97%** | +7 pts |
-| Answer accuracy (answerable questions) | 88% | **96%** | +8 pts |
+| Overall accuracy (3 runs) | 90% | **93–97%** | +3 to +7 pts |
+| Answer accuracy (answerable questions) | 88% | **92–96%** | +4 to +8 pts |
 | Citation accuracy (correct file and page) | 16% | **64–76%** | +48 to +60 pts |
 | False refusals | 12% | **0%** | −12 pts |
 | Correct abstentions (unanswerable questions) | 100% | 100% | = |
@@ -194,7 +194,7 @@ tests/                     Unit, integration and UI tests (Ollama mocked)
 ```bash
 ruff check .          # lint
 mypy                  # type checking
-pytest --cov          # 64 tests: unit, integration (real ChromaDB, fake embeddings), UI (AppTest)
+pytest --cov          # 78 tests: unit, integration (real ChromaDB, fake embeddings), UI (AppTest)
 ```
 
 The same checks, a Docker build and a container health check run in GitHub Actions on every push and

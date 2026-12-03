@@ -23,10 +23,10 @@ Démo **en direct sur l'application conteneurisée** (une démo enregistrée lim
 | 4 | Architecture | Schéma du README + parcours d'une question en 5 étapes : vectorisation → 15 candidats → top-5 (max 3/document) → seuil de pertinence → LLM avec citations numérotées | Redouane | 1:15 |
 | 5 | **Démo en direct** | Voir §2 | Les deux | 5:00 |
 | 6 | Évaluation : protocole | 30 questions (5 types), corpus fictif FR/EN + 7 distracteurs (633 passages), page attendue connue, une commande pour tout relancer | Mouad | 0:45 |
-| 7 | Résultats L2 → L3 | Exactitude 90 → **97 %** ; citations 16 → **64–76 %** ; refus à tort 12 → **0 %** ; questions croisées 33 → 67 % ; latence 4,5 → 5,9 s | Mouad | 1:00 |
+| 7 | Résultats L2 → L3 | Exactitude 90 → **93–97 %** (3 exécutions) ; citations 16 → **64–76 %** ; refus à tort 12 → **0 %** ; questions croisées 33 → 67 % ; latence 4,5 → 5,9 s | Mouad | 1:00 |
 | 8 | Choix comparés | Préfixes nomic **testés et rejetés** (Recall@5 100 → 96 %) ; cosinus = L2 ; 5 passages au lieu de 3 ; citations numérotées | Redouane | 0:45 |
 | 9 | Classifieur | « F1 = 1,0 » initial était faux (2 plis sur 7 docs) → mesure correcte 0,72 ; 5 modèles comparés, embeddings 0,84 ; « non classé » pour les CV/factures ; **limite : 7 documents** [à mettre à jour après le jeu de données] | Mouad | 0:45 |
-| 10 | Qualité et déploiement | 72 tests, couverture 66 %, mypy, ruff ; Docker en une commande ; CI GitHub Actions | Mouad | 0:30 |
+| 10 | Qualité et déploiement | 78 tests, couverture 66 %, mypy, ruff ; Docker en une commande ; CI GitHub Actions | Mouad | 0:30 |
 | 11 | Limites et suite | Citations variables (modèle 3B), corpus fictif, peu de données classifieur, pas d'OCR ni d'API. Pistes classées par priorité | Redouane | 0:45 |
 | 12 | Organisation | Branches + pull requests relues par l'autre, répartition des tâches. Merci — questions | Les deux | 0:15 |
 
@@ -93,7 +93,7 @@ Chacun doit pouvoir répondre seul. Le nom indique qui prépare la réponse en p
 | Pourquoi 5 passages et max. 3 par document ? | Avec 3, une question sur deux documents perdait le second : 33 % → 67 %. Coût : +1,4 s. |
 | Vous avez rejeté les préfixes recommandés par nomic, pourquoi ? | On les a mesurés : Recall@5 passe de 100 % à 96 % sur notre jeu de test. On garde ce qui est mesuré, pas ce qui est recommandé. |
 | Que se passe-t-il avec un très long document ? | Recherche des 5 passages pertinents ; pour une synthèse, budget de 9 000 caractères et une note indique jusqu'à quelle page la réponse couvre. |
-| Et une injection de prompt dans un PDF ? | Les passages sont encadrés comme données non fiables et le prompt interdit de suivre leurs instructions. [À compléter avec le test de Mouad, `feat/eval-extension`] |
+| Et une injection de prompt dans un PDF ? | Testé avec une note piégée (`python -m evaluation.injection_test`) : avec le seul prompt, 2 cas sur 4 résistés (le modèle a donné le faux mot de passe). Nous avons ajouté un filtre qui retire les phrases adressées à l'IA avant le modèle : 4 sur 4. C'est une heuristique : une injection formulée autrement peut passer. |
 
 ### Évaluation, données et déploiement — Mouad
 
@@ -106,7 +106,7 @@ Chacun doit pouvoir répondre seul. Le nom indique qui prépare la réponse en p
 | Le classifieur annonçait F1 = 1,0 : qu'est-ce qui a changé ? | Ce score venait de 2 plis sur 7 documents. Avec une validation groupée par document, le même modèle fait 0,72 ; le meilleur (embeddings) 0,84. |
 | Qu'est-ce qu'une fuite de données ici ? | Des segments d'un même document dans l'entraînement et le test. On groupe la validation par document pour l'éviter. |
 | Comment l'application se lance-t-elle sur une autre machine ? | `docker compose up --build` : Ollama, téléchargement des modèles, application. Testé sur [machine de Mouad]. |
-| Que vérifie la CI ? | Lint (ruff), typage (mypy), 72 tests avec couverture, construction de l'image Docker et test de santé. |
+| Que vérifie la CI ? | Lint (ruff), typage (mypy), 78 tests avec couverture, construction de l'image Docker et test de santé. |
 
 ### Regard critique — les deux
 

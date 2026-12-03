@@ -1,9 +1,9 @@
 """Build the DocuMind report PDF: cover + body with an exact table of contents."""
 import html
-import unicodedata
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 from pypdf import PdfReader, PdfWriter
@@ -40,7 +40,8 @@ def toc_html(entries, pages) -> str:
     for (level, num, title), page in zip(entries, pages, strict=True):
         cls = "lvl1" if level == 1 else "lvl2"
         rows.append(f'<div class="entry {cls}"><span class="t"><span class="n">{html.escape(num)}</span>'
-                    f'{html.escape(title)}</span><span class="dots"></span><span class="p">{page}</span></div>')
+                    f'{html.escape(title)}</span><span class="dots"></span>'
+                    f'<span class="p">{page}</span></div>')
     return "\n".join(rows)
 
 
