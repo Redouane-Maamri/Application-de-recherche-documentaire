@@ -110,7 +110,7 @@ Fictional FR/EN corpus (4 PDFs, 14 pages) plus 7 distractor PDFs, 633 chunks. Fu
 |---|---|---|---|
 | Overall accuracy | 90% | **97%** | +7 pts |
 | Answer accuracy (answerable questions) | 88% | **96%** | +8 pts |
-| Citation accuracy (correct file and page) | 16% | **76%** | +60 pts |
+| Citation accuracy (correct file and page) | 16% | **64–76%** | +48 to +60 pts |
 | False refusals | 12% | **0%** | −12 pts |
 | Correct abstentions (unanswerable questions) | 100% | 100% | = |
 | Cross-document questions | 33% | 67% | +34 pts |
@@ -119,7 +119,7 @@ Fictional FR/EN corpus (4 PDFs, 14 pages) plus 7 distractor PDFs, 633 chunks. Fu
 
 What changed and why is documented with ablation runs (`results/eval/ablation_*.md`): sending 5
 passages instead of 3 fixed cross-document questions; numbered citations raised citation accuracy;
-nomic task prefixes were tested and **rejected** (Recall@5 100% → 96%); cosine vs L2 gives identical
+citation accuracy varies between runs (76% and 64% on two runs with identical retrieved passages: the 3B model does not always follow the citation format); nomic task prefixes were tested and **rejected** (Recall@5 100% → 96%); cosine vs L2 gives identical
 rankings (normalized embeddings).
 
 ### Document classifier
@@ -213,6 +213,7 @@ paths).
 - **Evaluation corpus**: synthetic and small (4 documents); results validate the pipeline, not real-world
   performance on long professional documents.
 - **One remaining RAG failure** (q24): the model answers one half of a two-document question.
+- **Run-to-run variation**: the model's citation format is not always followed (64–76%).
 - **Heuristic scoring**: fact matching and refusal detection use keywords.
 - **Scanned PDFs** are rejected (no OCR); tables and figures are read as plain text.
 - **Latency**: 5–12 s per answer on a laptop CPU/GPU with a 3B model.
