@@ -3,7 +3,6 @@ from pathlib import Path
 import pandas as pd
 from pypdf import PdfReader
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 LABELS_FILE = PROJECT_ROOT / "data/training/labels.csv"

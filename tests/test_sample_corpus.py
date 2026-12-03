@@ -14,7 +14,7 @@ def test_corpus_builds_deterministically(tmp_path):
     second = build_corpus(SOURCE_DIR, tmp_path / "b")
 
     assert [p.name for p in first] == [p.name for p in second]
-    for a, b in zip(first, second):
+    for a, b in zip(first, second, strict=True):
         assert a.read_bytes() == b.read_bytes()
 
 

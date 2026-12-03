@@ -41,3 +41,6 @@ htmlcov/
 
 # Isolated index used by the evaluation harness
 chroma_eval/
+
+# Local tool settings
+.claude/
