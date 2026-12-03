@@ -13,7 +13,6 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import inspect
 import json
 import os
 import random
@@ -21,7 +20,7 @@ import subprocess
 import sys
 import time
 from collections import defaultdict
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,14 +30,15 @@ EVAL_COLLECTION = "documind_eval"
 # Must be set before importing src.* so the app database is never touched.
 os.environ["DOCUMIND_CHROMA_PATH"] = str(EVAL_DB)
 os.environ["DOCUMIND_COLLECTION"] = EVAL_COLLECTION
+os.environ["DOCUMIND_LOG_DIR"] = str(EVAL_DB / "logs")
 
-import chromadb  # noqa: E402
+import chromadb
 
-from evaluation import metrics  # noqa: E402
-from scripts.build_sample_corpus import OUTPUT_DIR as SAMPLE_DIR, build_corpus  # noqa: E402
-from src import rag, vector_store  # noqa: E402
-from src.ingest import chunk_text  # noqa: E402
-from src.pipeline import ingest_pdf  # noqa: E402
+from evaluation import metrics
+from scripts.build_sample_corpus import build_corpus
+from src import rag, vector_store
+from src.documind.config import settings
+from src.pipeline import ingest_pdf
 
 QUESTIONS_FILE = ROOT / "data/eval/questions.jsonl"
 DISTRACTOR_DIR = ROOT / "data/training/pdfs"
@@ -98,6 +98,7 @@ def evaluate_question(question: dict, retrieval_only: bool) -> dict:
         "expected_sources": expected,
         "retrieved": retrieved,
         "retrieval_ms": round(retrieval_ms, 1),
+        "best_distance": min((p["distance"] for p in passages), default=None),
     }
 
     if question["answerable"]:
@@ -118,9 +119,11 @@ def evaluate_question(question: dict, retrieval_only: bool) -> dict:
         result = rag.answer_question(question["question"], source=question["source"])
         answer = result["answer"]
         context_sources = [(s["source"], s["page"]) for s in result["sources"]]
+        abstained = result.get("abstained", False)
         error = None
     except Exception as exc:  # keep evaluating the other questions
-        answer, context_sources, error = "", [], f"{type(exc).__name__}: {exc}"
+        answer, context_sources, abstained = "", [], False
+        error = f"{type(exc).__name__}: {exc}"
     generation_s = time.perf_counter() - started
 
     record.update({
@@ -129,6 +132,7 @@ def evaluate_question(question: dict, retrieval_only: bool) -> dict:
         "context_chunks": len(context_sources),
         "context_sources": sorted(set(context_sources)),
         "generation_s": round(generation_s, 2),
+        "abstained": abstained,
     })
 
     return score_answer(record, question)
@@ -165,7 +169,7 @@ def rescore(tag: str) -> dict:
 
     retrieval_only = not any("answer" in r for r in report["records"])
     report["summary"] = summarize(report["records"], retrieval_only)
-    report["rescored_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    report["rescored_at"] = datetime.now(UTC).isoformat(timespec="seconds")
     return report
 
 
@@ -221,8 +225,6 @@ def summarize(records: list[dict], retrieval_only: bool) -> dict:
 
 
 def config_snapshot(use_distractors: bool) -> dict:
-    defaults = inspect.signature(chunk_text).parameters
-    app_k = inspect.signature(rag.answer_question).parameters["n_results"].default
     try:
         commit = subprocess.run(
             ["git", "rev-parse", "--short", "HEAD"],
@@ -232,13 +234,19 @@ def config_snapshot(use_distractors: bool) -> dict:
         commit = "unknown"
 
     return {
-        "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "timestamp": datetime.now(UTC).isoformat(timespec="seconds"),
         "git_commit": commit,
-        "chat_model": rag.CHAT_MODEL,
-        "embed_model": vector_store.EMBED_MODEL,
-        "chunk_size": defaults["chunk_size"].default,
-        "chunk_overlap": defaults["overlap"].default,
-        "app_top_k": app_k,
+        "chat_model": settings.chat_model,
+        "embed_model": settings.embed_model,
+        "embed_prefixes": settings.embed_prefixes,
+        "distance": settings.distance,
+        "chunk_size": settings.chunk_size,
+        "chunk_overlap": settings.chunk_overlap,
+        "app_top_k": settings.top_k,
+        "candidates": settings.candidates,
+        "max_per_source": settings.max_per_source,
+        "max_distance": settings.max_distance,
+        "max_context_chars": settings.max_context_chars,
         "retrieval_eval_k": RETRIEVAL_K,
         "distractors": use_distractors,
     }

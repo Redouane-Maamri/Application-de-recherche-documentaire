@@ -2,7 +2,6 @@ import pytest
 
 from evaluation import metrics
 
-
 RETRIEVED = [("a.pdf", 2), ("b.pdf", 1), ("a.pdf", 3), ("c.pdf", 4)]
 
 
@@ -52,6 +51,7 @@ def test_extract_and_check_citations():
     "Les documents ne précisent pas le salaire moyen.",
     "Je n'ai pas trouvé cette information.",
     "Le document n'inclut pas de détails sur les salaires.",
+    "La documentation ne contient aucun élément concernant un numéro de téléphone.",
     "I couldn't find relevant information in the indexed documents.",
 ])
 def test_is_refusal_detects_refusals(answer):

@@ -1,10 +1,14 @@
-import streamlit as st
 from pathlib import Path
 
-from src.pipeline import ingest_pdf
-from src.rag import answer_question
-from src.vector_store import list_sources
+import streamlit as st
+
 from src.classifier.predict import classify_pdf
+from src.documind.config import settings
+from src.pipeline import InvalidDocumentError, ingest_pdf, safe_filename, validate_pdf_bytes
+from src.rag import answer_question
+from src.vector_store import OllamaUnavailableError, list_sources
+
+DOCUMENTS_DIR = Path("data/documents")
 
 
 st.set_page_config(
@@ -15,6 +19,18 @@ st.set_page_config(
 
 st.title("📚 DocuMind AI")
 st.caption("Local AI document assistant powered by RAG and Machine Learning")
+
+
+def show_sources(citations: list[dict], sources: list[dict]) -> None:
+    """Display cited passages first, then the rest of the context."""
+    shown = citations or sources
+    label = "Cited sources" if citations else "Retrieved passages (not cited)"
+    if not shown:
+        return
+    with st.expander(f"{label} ({len(shown)})"):
+        for passage in shown:
+            st.markdown(f"**{passage['source']} — page {passage['page']}**")
+            st.caption(passage["text"][:600] + ("…" if len(passage["text"]) > 600 else ""))
 
 
 # ==========================================
@@ -28,6 +44,7 @@ with st.sidebar:
         "Upload PDFs",
         type="pdf",
         accept_multiple_files=True,
+        help=f"Up to {settings.max_file_mb} MB and {settings.max_pages} pages per file.",
     )
 
     if st.button("Index documents", use_container_width=True):
@@ -37,13 +54,19 @@ with st.sidebar:
 
         else:
             for file in files:
-
-                path = Path("data/documents") / Path(file.name).name
-                path.parent.mkdir(parents=True, exist_ok=True)
-                path.write_bytes(file.getvalue())
-
                 st.divider()
                 st.subheader(file.name)
+
+                # STEP 0: VALIDATION BEFORE WRITING TO DISK
+                try:
+                    data = file.getvalue()
+                    validate_pdf_bytes(data)
+                    path = DOCUMENTS_DIR / safe_filename(file.name)
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(data)
+                except InvalidDocumentError as exc:
+                    st.error(f"Rejected: {exc}")
+                    continue
 
                 # STEP 1: DOCUMENT CLASSIFICATION
                 try:
@@ -63,7 +86,7 @@ with st.sidebar:
                 except Exception as exc:
                     st.warning(f"Classification unavailable: {exc}")
 
-                # STEP 2: EXISTING RAG INGESTION
+                # STEP 2: RAG INGESTION
                 try:
                     with st.spinner("Indexing document into knowledge base..."):
                         count = ingest_pdf(str(path))
@@ -72,8 +95,26 @@ with st.sidebar:
                         f"RAG indexing completed: {count} chunks"
                     )
 
-                except Exception as exc:
+                except (InvalidDocumentError, OllamaUnavailableError) as exc:
                     st.error(f"Indexing failed: {exc}")
+                except Exception as exc:
+                    st.error(f"Indexing failed unexpectedly: {exc}")
+
+    with st.expander("Maintenance"):
+        stored = sorted(DOCUMENTS_DIR.glob("*.pdf")) if DOCUMENTS_DIR.exists() else []
+        st.caption(
+            f"{len(stored)} PDF(s) in {DOCUMENTS_DIR}/. Rebuild the index after "
+            "changing the embedding settings."
+        )
+        if st.button("Rebuild index", use_container_width=True, disabled=not stored):
+            progress = st.progress(0.0)
+            for number, pdf in enumerate(stored, start=1):
+                try:
+                    ingest_pdf(str(pdf))
+                except Exception as exc:
+                    st.warning(f"{pdf.name}: {exc}")
+                progress.progress(number / len(stored))
+            st.success("Index rebuilt.")
 
     st.divider()
 
@@ -83,20 +124,26 @@ with st.sidebar:
 
     st.subheader("Search settings")
 
-    sources = list_sources()
-    choices = ["All documents"] + sources
+    try:
+        sources = list_sources()
+    except Exception as exc:
+        sources = []
+        st.error(f"Vector store unavailable: {exc}")
 
-    selected_source = st.selectbox(
+    if not sources:
+        st.info("No document indexed yet. Upload PDFs or rebuild the index.")
+
+    selected_sources = st.multiselect(
         "Search in",
-        choices,
-        help="Choose one PDF to restrict answers to that document.",
+        sources,
+        placeholder="All documents",
+        help="Leave empty to search all documents.",
     )
 
-    source_filter = (
-        selected_source
-        if selected_source != "All documents"
-        else None
-    )
+    if len(selected_sources) == 1:
+        source_filter = selected_sources[0]
+    else:
+        source_filter = selected_sources or None
 
 
 # ==========================================
@@ -111,11 +158,7 @@ for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
-
-        for source in message.get("sources", []):
-            st.caption(
-                f"{source['source']} — page {source['page']}"
-            )
+        show_sources(message.get("citations", []), message.get("sources", []))
 
 
 question = st.chat_input("Ask about your documents...")
@@ -142,17 +185,17 @@ if question:
                 )
 
             st.markdown(result["answer"])
-
-            for source in result["sources"]:
-                st.caption(
-                    f"{source['source']} — page {source['page']}"
-                )
+            show_sources(result["citations"], result["sources"])
+            st.caption(f"{result['latency_s']} s")
 
             st.session_state.messages.append({
                 "role": "assistant",
                 "content": result["answer"],
                 "sources": result["sources"],
+                "citations": result["citations"],
             })
 
+        except OllamaUnavailableError as exc:
+            st.error(str(exc))
         except Exception as exc:
             st.error(f"Error: {exc}")

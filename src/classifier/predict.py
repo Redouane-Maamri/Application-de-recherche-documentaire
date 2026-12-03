@@ -3,7 +3,6 @@ from pathlib import Path
 import joblib
 from pypdf import PdfReader
 
-
 ROOT = Path(__file__).resolve().parents[2]
 MODEL_FILE = ROOT / "models/document_classifier.joblib"
 
@@ -40,7 +39,7 @@ def classify_pdf(pdf_path):
 
     scores = model.predict_proba([text])[0]
     score_by_category = dict(
-        zip(model.classes_, scores)
+        zip(model.classes_, scores, strict=True)
     )
 
     return {

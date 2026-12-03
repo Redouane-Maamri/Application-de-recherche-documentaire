@@ -54,8 +54,8 @@ def reciprocal_rank(
     expected: Sequence[Location],
 ) -> float:
     """1 / rank of the first relevant chunk, or 0 if none is retrieved."""
-    ranks = [first_rank(retrieved, target) for target in expected]
-    ranks = [rank for rank in ranks if rank is not None]
+    found = (first_rank(retrieved, target) for target in expected)
+    ranks = [rank for rank in found if rank is not None]
     return 1.0 / min(ranks) if ranks else 0.0
 
 
@@ -125,7 +125,8 @@ REFUSAL_PATTERNS = (
     "cannot answer", "can't answer", "cannot be answered", "unable to answer",
     "cannot provide", "can't provide", "unable to provide",
     "ne peux pas repondre", "ne peut pas repondre", "n'inclut pas", "n'incluent pas",
-    "ne contient pas", "ne contiennent pas", "ne mentionne pas", "ne mentionnent pas",
+    "ne contient pas", "ne contiennent pas", "ne contient aucun", "ne contiennent aucun",
+    "aucun element", "aucune donnee", "ne mentionne pas", "ne mentionnent pas",
     "ne precise pas", "ne precisent pas", "ne fournit pas", "ne fournissent pas",
     "n'est pas mentionne", "ne sont pas mentionne", "pas mentionne",
     "aucune information", "pas d'information", "aucune mention", "pas de mention",
