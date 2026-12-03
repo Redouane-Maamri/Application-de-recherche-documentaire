@@ -12,6 +12,7 @@ import streamlit as st
 from src.classifier import dataset as ds
 from src.classifier import train as trainer
 from src.classifier.add_document import add_document
+from src.pipeline import rebuild_index
 from ui.components import CLASSIFIER_METRICS, load_json, ollama_status, page_header
 
 SHORT_NAMES = {
@@ -132,3 +133,14 @@ if st.button("Retrain and compare models", type="primary", icon=":material/model
         st.error("Training failed: check the data errors above.")
 if not use_embeddings:
     st.caption("Ollama is offline: the embedding model will be skipped.")
+
+st.divider()
+st.subheader("Maintenance")
+st.caption("Re-index every PDF in the documents folder (needed after changing the embedding settings). "
+           "Types chosen by the user are kept.")
+if st.button("Rebuild index", icon=":material/sync:"):
+    bar = st.progress(0.0)
+    summary = rebuild_index(progress=lambda value, name: bar.progress(value, text=name))
+    st.success(f"{summary['indexed']} document(s) re-indexed.")
+    for name, error in summary["failed"].items():
+        st.warning(f"{name}: {error}")

@@ -34,16 +34,19 @@ def test_every_page_renders_without_exception(page):
     assert not app.exception, app.exception
 
 
-def test_sidebar_reports_ollama_offline():
+def test_friendly_warning_when_ollama_is_offline():
     app = run_page(PAGES[0])
-    assert any("not reachable" in e.value for e in app.sidebar.error)
+    assert any("not available" in w.value for w in app.warning)
+    # No technical wording (model names, commands) on the user pages.
+    assert not any("qwen" in str(m.value) for m in app.markdown)
 
 
 def test_assistant_shows_empty_state_without_documents():
     for record in registry.list_documents():
         registry.delete(record.filename)
     app = run_page(PAGES[0])
-    assert any(b.label == "Load demo documents" for b in app.button)
+    labels = {b.label for b in app.button}
+    assert {"Upload documents", "Try with examples"} <= labels
 
 
 def test_evaluation_page_shows_measured_accuracy():
