@@ -228,6 +228,7 @@ paths).
 
 **Workflow**: one branch per feature (`feat/...`), pull request reviewed by the other member before
 merging into `main`, CI must be green, no force-push, no generated or personal files in Git.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the step-by-step workflow and the remaining tasks.
 
 ## Project information
 
