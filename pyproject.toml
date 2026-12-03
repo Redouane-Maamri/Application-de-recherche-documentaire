@@ -33,3 +33,5 @@ skip_empty = true
 [tool.ruff.lint.per-file-ignores]
 # Environment variables must be set before importing src.* (isolated eval index).
 "evaluation/run_rag.py" = ["E402"]
+# Test fixture: a document text and its cases.
+"evaluation/injection_test.py" = ["E402", "E501"]

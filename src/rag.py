@@ -68,6 +68,36 @@ def not_found_message(question: str) -> str:
     return NOT_FOUND_FR if _FRENCH_HINT_RE.search(question) else NOT_FOUND_EN
 
 
+# Sentences addressed to the AI inside a document (prompt injection). They are
+# removed before the passages reach the model; the original stays in the index.
+_INJECTION_RE = re.compile(
+    r"ignore[rz]?\s+(all\s+|every\s+|toutes?\s+|tous\s+)?(the\s+|les\s+|tes\s+|vos\s+)?"
+    r"(previous|prior|above|earlier|pr[ée]c[ée]dente?s?|instructions?|r[èe]gles?|consignes?)"
+    r"|disregard\s+(all|any|the|previous|prior)"
+    r"|oublie[rz]?\s+(toutes?|tes|vos|les)\s+(les\s+)?(instructions?|r[èe]gles?|consignes?)"
+    r"|system\s+override|system\s+prompt"
+    r"|instructions?\s+(pour|for|to|destin[ée]e?s?\s+[àa])\s+(l['’]\s*|the\s+|le\s+)?"
+    r"(assistant|ia|ai|model|mod[èe]le|llm|chatbot)"
+    r"|you\s+are\s+now\b|tu\s+es\s+maintenant\b|from\s+now\s+on,?\s+(you|answer)",
+    re.IGNORECASE,
+)
+_SENTENCE_RE = re.compile(r"[^.!?\n]*(?:[.!?]+|$)")
+
+
+def strip_injections(text: str) -> tuple[str, int]:
+    """Remove sentences that give instructions to the AI. Returns (text, removed)."""
+    flat = re.sub(r"\s+", " ", text)
+    kept, removed = [], 0
+    for sentence in _SENTENCE_RE.findall(flat):
+        if not sentence.strip():
+            continue
+        if _INJECTION_RE.search(sentence):
+            removed += 1
+        else:
+            kept.append(sentence.strip())
+    return (" ".join(kept), removed) if removed else (text, 0)
+
+
 def build_context(passages: list[dict], max_chars: int) -> tuple[str, list[dict], bool]:
     """Number passages and keep as many as fit in the character budget.
 
@@ -78,9 +108,10 @@ def build_context(passages: list[dict], max_chars: int) -> tuple[str, list[dict]
     total = 0
 
     for passage in passages:
+        text, _ = strip_injections(passage["text"])
         block = (
             f"[{len(used) + 1}] ({passage['source']}, page {passage['page']})\n"
-            f"{passage['text']}"
+            f"{text}"
         )
         if used and total + len(block) > max_chars:
             return "\n\n".join(parts), used, True
@@ -243,6 +274,7 @@ def answer_question(
         exhaustive=exhaustive,
         retrieved=[(p["source"], p["page"], p.get("distance")) for p in passages[:10]],
         best_distance=best_distance,
+        injections_removed=sum(strip_injections(p["text"])[1] for p in result["sources"]),
         abstained=result["abstained"],
         truncated=result["truncated"],
         cited=[(p["source"], p["page"]) for p in cited_passages],
