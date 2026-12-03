@@ -27,3 +27,14 @@ dist/
 
 # macOS
 .DS_Store
+
+# Generated training data (rebuild with: python -m src.classifier.preprocessing)
+data/training/processed_documents.csv
+
+# Logs and local tool caches
+logs/
+*.log
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/

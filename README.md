@@ -54,6 +54,31 @@ The application combines document classification with semantic retrieval and loc
 
 FastAPI, automated CI and additional quality controls are planned development milestones.
 
+## Installation and Usage
+
+Requirements: Python 3.11 and [Ollama](https://ollama.com) running locally.
+
+```bash
+# 1. Pull the local models
+ollama pull qwen2.5:3b
+ollama pull nomic-embed-text
+
+# 2. Create the environment and install pinned dependencies
+python3.11 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# 3. Build the classifier (dataset + model are generated, not versioned)
+python -m src.classifier.preprocessing
+python -m src.classifier.train
+
+# 4. Run the tests and start the application
+python -m pytest
+streamlit run app.py
+```
+
+Generated files (`chroma_db/`, `models/*.joblib`, `data/training/processed_documents.csv`) and uploaded documents (`data/documents/`) are local only and are not committed. Never commit personal documents.
+
 ## Project Architecture
 
 The application is organized around two complementary processing components:
