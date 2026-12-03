@@ -1,0 +1,108 @@
+@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunrm.woff') format('woff'); font-weight: normal; font-style: normal; }
+@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunbx.woff') format('woff'); font-weight: bold; font-style: normal; }
+@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunti.woff') format('woff'); font-weight: normal; font-style: italic; }
+@font-face { font-family: 'CMU Serif'; src: url('fonts/cmunbi.woff') format('woff'); font-weight: bold; font-style: italic; }
+@font-face { font-family: 'CMU Typewriter'; src: url('fonts/cmuntt.woff') format('woff'); font-weight: normal; }
+@font-face { font-family: 'CMU Typewriter'; src: url('fonts/cmuntb.woff') format('woff'); font-weight: bold; }
+
+@page {
+  size: A4;
+  margin: 27mm 24mm 22mm 24mm;
+  @top-left { margin-bottom: 5mm; content: "Maamri / Sekkoumi"; font-family: 'CMU Serif'; font-size: 9.5pt;
+              vertical-align: bottom; padding-bottom: 3pt; border-bottom: 0.4pt solid #000; }
+  @top-right { margin-bottom: 5mm; content: "DocuMind AI — assistant documentaire local"; font-family: 'CMU Serif';
+               font-size: 9.5pt; vertical-align: bottom; padding-bottom: 3pt; border-bottom: 0.4pt solid #000; }
+  @top-center { margin-bottom: 5mm; content: ""; border-bottom: 0.4pt solid #000; }
+  @bottom-center { content: counter(page); font-family: 'CMU Serif'; font-size: 9.5pt; }
+}
+@page cover {
+  margin: 12mm;
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+  @top-center { content: none; border: none; }
+  @bottom-center { content: none; }
+}
+
+html { font-family: 'CMU Serif', 'Latin Modern Roman', serif; font-size: 10.6pt; color: #000; }
+body { margin: 0; line-height: 1.32; hyphens: auto; -webkit-hyphens: auto; }
+p { margin: 0 0 5pt 0; text-align: justify; text-indent: 1.5em; }
+h1 + p, h2 + p, h3 + p, h4 + p, .redaction + p, .no-indent, figure + p, .caption + p, table + p { text-indent: 0; }
+h1 { font-size: 15pt; margin: 22pt 0 6pt 0; break-after: avoid; }
+h1 .num { display: inline-block; min-width: 1.6em; }
+h2 { font-size: 12pt; margin: 14pt 0 5pt 0; break-after: avoid; }
+h2 .num { display: inline-block; min-width: 2.4em; }
+h3 { font-size: 10.6pt; margin: 9pt 0 3pt 0; break-after: avoid; }
+.redaction { font-style: italic; font-size: 9.5pt; margin: 0 0 10pt 0; }
+.chapter { break-before: page; }
+.keep { break-inside: avoid; }
+strong { font-weight: bold; }
+code, .tt { font-family: 'CMU Typewriter', monospace; font-size: 0.95em; }
+a { color: #000; text-decoration: none; }
+.todo { font-style: italic; color: #000; }
+
+ul.dash { list-style: none; margin: 2pt 0 6pt 0; padding-left: 1.6em; }
+ul.dash > li { position: relative; margin-bottom: 2pt; text-align: justify; }
+ul.dash > li::before { content: "—"; position: absolute; left: -1.4em; }
+ol { margin: 2pt 0 6pt 0; padding-left: 2.2em; }
+ol > li { margin-bottom: 2pt; text-align: justify; }
+
+/* Tables (booktabs style) */
+.tbl { margin: 10pt auto 12pt auto; break-inside: avoid; }
+.tbl .caption { text-align: center; font-size: 9.5pt; margin-bottom: 5pt; }
+.caption .label { font-variant: small-caps; }
+table { border-collapse: collapse; width: 100%; font-size: 9.2pt; line-height: 1.22; }
+table thead th { border-top: 1pt solid #000; border-bottom: 0.5pt solid #000; text-align: left;
+                 font-weight: bold; padding: 4pt 5pt 3pt 5pt; vertical-align: bottom; }
+table tbody td { padding: 3pt 5pt; vertical-align: top; text-align: left; }
+table tbody tr:last-child td { border-bottom: 1pt solid #000; }
+table tbody tr.total td { border-top: 0.5pt solid #000; }
+td.num, th.num { text-align: right; }
+td.c, th.c { text-align: center; }
+
+/* Figures */
+figure { margin: 10pt 0 12pt 0; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; }
+figure img.frame { border: 0.5pt solid #999; }
+figcaption { font-size: 9.5pt; margin-top: 5pt; text-align: center; }
+figcaption .label { font-variant: small-caps; }
+
+/* Code extracts */
+.code { margin: 8pt 0 10pt 0; break-inside: avoid; }
+.code pre { border: 0.6pt solid #000; padding: 4pt 6pt; margin: 0 0 0 0; font-family: 'CMU Typewriter', monospace;
+            font-size: 8.3pt; line-height: 1.28; white-space: pre-wrap; counter-reset: ln; }
+.code pre span.l { display: block; position: relative; }
+.code pre span.l::before { counter-increment: ln; content: counter(ln); position: absolute; left: -22pt;
+                           width: 14pt; text-align: right; font-size: 6.5pt; font-family: 'CMU Serif'; color: #000; top: 1pt; }
+.code .cm { font-style: italic; }
+.code .caption { text-align: center; font-size: 9.5pt; margin-top: 4pt; }
+
+/* Table of contents */
+.toc h1 { margin-top: 6pt; margin-bottom: 10pt; }
+.toc .entry { display: flex; align-items: baseline; font-size: 10pt; margin: 2.5pt 0; }
+.toc .entry .t { flex: 0 1 auto; padding-right: 4pt; }
+.toc .entry .dots { flex: 1 1 auto; border-bottom: 1pt dotted #000; margin: 0 4pt 3pt 4pt; }
+.toc .entry .p { flex: 0 0 auto; min-width: 1.5em; text-align: right; }
+.toc .lvl1 { font-weight: bold; margin-top: 9pt; }
+.toc .lvl1 .dots { border: none; }
+.toc .lvl2 { padding-left: 1.6em; }
+.toc .lvl2 .n { display: inline-block; min-width: 2.4em; }
+.toc .lvl1 .n { display: inline-block; min-width: 1.6em; }
+
+/* Cover */
+.cover { page: cover; height: 271mm; box-sizing: border-box; border: 1.3pt solid #000; padding: 2.2mm; }
+.cover .inner { border: 0.5pt solid #000; height: 100%; box-sizing: border-box; padding: 14mm 15mm 10mm 15mm;
+                display: flex; flex-direction: column; align-items: center; text-align: center; }
+.cover .logo { width: 92mm; margin-bottom: 9mm; }
+.cover .school { font-size: 11pt; margin: 0 0 4mm 0; }
+.cover .filiere { font-size: 9.5pt; margin: 0 0 12mm 0; }
+.cover .module { font-variant: small-caps; font-size: 11.5pt; letter-spacing: 0.2pt; margin: 0 0 4mm 0; }
+.cover .kind { font-size: 9.5pt; margin: 0 0 14mm 0; }
+.cover .rule { width: 100%; border-top: 1.2pt solid #000; }
+.cover .title { font-size: 21pt; font-weight: bold; line-height: 1.4; margin: 9mm 0 3mm 0; }
+.cover .subtitle { font-style: italic; font-size: 10.5pt; margin: 0 0 9mm 0; }
+.cover .team-title { font-weight: bold; font-size: 10.5pt; margin: 16mm 0 3mm 0; }
+.cover table { width: 82%; font-size: 9.5pt; }
+.cover .meta { margin-top: auto; align-self: flex-start; text-align: left; font-size: 9.5pt; }
+.cover .meta td { padding: 1.5pt 12pt 1.5pt 0; border: none !important; }
+.cover .meta td:first-child { font-weight: bold; white-space: nowrap; }
+.cover .meta { width: auto; }
