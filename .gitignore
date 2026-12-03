@@ -38,3 +38,6 @@ logs/
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+
+# Isolated index used by the evaluation harness
+chroma_eval/

@@ -1,11 +1,20 @@
+import os
+
 import chromadb
 import ollama
 
 from pathlib import Path
 
-DB_PATH = Path(__file__).resolve().parent.parent / "chroma_db"
+# The database location and collection can be overridden through the
+# environment (used by the evaluation harness to work on an isolated index).
+DB_PATH = Path(
+    os.getenv(
+        "DOCUMIND_CHROMA_PATH",
+        Path(__file__).resolve().parent.parent / "chroma_db",
+    )
+)
 EMBED_MODEL = "nomic-embed-text"
-COLLECTION_NAME = "documind_documents"
+COLLECTION_NAME = os.getenv("DOCUMIND_COLLECTION", "documind_documents")
 
 
 def get_collection():
