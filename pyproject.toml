@@ -20,6 +20,8 @@ files = ["src", "evaluation", "scripts", "ui"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Make `src`, `evaluation`, `scripts` and `ui` importable when running plain `pytest` (as CI does).
+pythonpath = ["."]
 addopts = "-q"
 
 [tool.coverage.run]
