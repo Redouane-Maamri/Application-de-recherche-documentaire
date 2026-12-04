@@ -1,0 +1,115 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title <FEFF0043006F00750072007300200045004E0047002D00330034003200202014002000410070007000720065006E00740069007300730061006700650020006100750074006F006D006100740069007100750065> /Producer (DocuMind AI sample corpus builder) >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1219 >>
+stream
+BT /F2 16 Tf 60 760 Td (Cours ENG-342 — Apprentissage automatique) Tj ET
+BT /F2 13 Tf 60 742 Td (Notes de cours \(document fictif créé pour l'évaluation de DocuMind AI\)) Tj ET
+BT /F1 11 Tf 60 721 Td (Établissement : École d'ingénieurs Horizon \(établissement fictif\). Année universitaire) Tj ET
+BT /F1 11 Tf 60 706 Td (2026-2027.) Tj ET
+BT /F1 11 Tf 60 691 Td (Enseignante responsable : Pr. Salma Benali.) Tj ET
+BT /F2 13 Tf 60 667 Td (1. Organisation du cours) Tj ET
+BT /F1 11 Tf 60 646 Td (Le cours ENG-342 comprend 12 séances de trois heures, réparties sur un semestre. Il) Tj ET
+BT /F1 11 Tf 60 631 Td (présente les méthodes d'apprentissage supervisé et leur évaluation rigoureuse.) Tj ET
+BT /F2 13 Tf 60 607 Td (Modalités d'évaluation) Tj ET
+BT /F1 11 Tf 60 586 Td (• Examen final écrit : 50 % de la note finale.) Tj ET
+BT /F1 11 Tf 60 571 Td (• Projet en groupe : 30 % de la note finale.) Tj ET
+BT /F1 11 Tf 60 556 Td (• Travaux pratiques \(TP\) notés : 20 % de la note finale.) Tj ET
+BT /F1 11 Tf 60 535 Td (Les supports de cours sont publiés chaque semaine sur la plateforme pédagogique de) Tj ET
+BT /F1 11 Tf 60 520 Td (l'école. La présence aux TP est obligatoire.) Tj ET
+BT /F1 9 Tf 282 30 Td (Page 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 1187 >>
+stream
+BT /F2 13 Tf 60 764 Td (2. La régression logistique) Tj ET
+BT /F1 11 Tf 60 743 Td (La régression logistique est un modèle linéaire de classification. Elle calcule une) Tj ET
+BT /F1 11 Tf 60 728 Td (combinaison linéaire des variables d'entrée, puis applique la fonction sigmoïde,) Tj ET
+BT /F1 11 Tf 60 713 Td (sigma\(z\) = 1 / \(1 + exp\(-z\)\), qui transforme le score en une probabilité comprise entre) Tj ET
+BT /F1 11 Tf 60 698 Td (0 et 1.) Tj ET
+BT /F1 11 Tf 60 677 Td (Les paramètres sont appris en minimisant la perte d'entropie croisée \(log loss\) par) Tj ET
+BT /F1 11 Tf 60 662 Td (descente de gradient.) Tj ET
+BT /F1 11 Tf 60 641 Td (Pour limiter le surapprentissage, on ajoute une régularisation L2. Dans scikit-learn,) Tj ET
+BT /F1 11 Tf 60 626 Td (l'intensité de la régularisation est contrôlée par le paramètre C : une petite valeur de) Tj ET
+BT /F1 11 Tf 60 611 Td (C correspond à une régularisation forte. Dans les exemples du cours, on utilise la) Tj ET
+BT /F1 11 Tf 60 596 Td (valeur par défaut C = 1,0.) Tj ET
+BT /F1 11 Tf 60 575 Td (Pour un problème à plus de deux classes, on utilise la stratégie multinomiale \(softmax\).) Tj ET
+BT /F1 9 Tf 282 30 Td (Page 2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 1028 >>
+stream
+BT /F2 13 Tf 60 764 Td (3. Évaluation des modèles) Tj ET
+BT /F1 11 Tf 60 743 Td (L'exactitude \(accuracy\) est trompeuse lorsque les classes sont déséquilibrées. On) Tj ET
+BT /F1 11 Tf 60 728 Td (utilise donc les indicateurs suivants :) Tj ET
+BT /F1 11 Tf 60 707 Td (• Précision = VP / \(VP + FP\), où VP désigne les vrais positifs et FP les faux positifs.) Tj ET
+BT /F1 11 Tf 60 692 Td (• Rappel = VP / \(VP + FN\), où FN désigne les faux négatifs.) Tj ET
+BT /F1 11 Tf 60 677 Td (• Score F1 = 2 × Précision × Rappel / \(Précision + Rappel\).) Tj ET
+BT /F1 11 Tf 60 656 Td (La matrice de confusion permet d'analyser les erreurs classe par classe.) Tj ET
+BT /F1 11 Tf 60 635 Td (Pour estimer la performance de généralisation, le cours recommande la validation croisée) Tj ET
+BT /F1 11 Tf 60 620 Td (stratifiée avec k = 5 plis. Le jeu de test final ne doit jamais être utilisé pendant le) Tj ET
+BT /F1 11 Tf 60 605 Td (choix des hyperparamètres, sinon on introduit une fuite de données.) Tj ET
+BT /F1 9 Tf 282 30 Td (Page 3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 583 >>
+stream
+BT /F2 13 Tf 60 764 Td (4. Projet final) Tj ET
+BT /F1 11 Tf 60 743 Td (Le projet final se réalise en groupes de 2 à 3 étudiants. Chaque groupe choisit un jeu) Tj ET
+BT /F1 11 Tf 60 728 Td (de données public, entraîne au moins deux modèles et compare leurs performances.) Tj ET
+BT /F1 11 Tf 60 707 Td (Le rapport ne doit pas dépasser 10 pages. Il est à rendre au plus tard le 15 janvier) Tj ET
+BT /F1 11 Tf 60 692 Td (2027 sur la plateforme pédagogique. Une soutenance orale est organisée la semaine) Tj ET
+BT /F1 11 Tf 60 677 Td (suivante.) Tj ET
+BT /F1 9 Tf 282 30 Td (Page 4) Tj ET
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000000579 00000 n 
+0000000715 00000 n 
+0000001986 00000 n 
+0000002122 00000 n 
+0000003361 00000 n 
+0000003499 00000 n 
+0000004580 00000 n 
+0000004718 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R /Info 5 0 R >>
+startxref
+5353
+%%EOF

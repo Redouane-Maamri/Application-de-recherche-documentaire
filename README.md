@@ -2,114 +2,263 @@
 
 ### Local Intelligent Document Research Assistant
 
-DocuMind AI is a document intelligence application designed to help users organize, classify, search and understand PDF documents using Machine Learning and Retrieval-Augmented Generation (RAG).
+DocuMind AI helps users organize, classify, search and understand PDF documents. It combines a
+**document-type classifier** with **Retrieval-Augmented Generation (RAG)**: every answer is grounded in
+the uploaded documents and cites the exact file and page. Everything runs locally with Ollama — no
+paid API, and documents never leave the machine.
 
-The application combines document classification with semantic retrieval and local Large Language Model inference to provide contextual answers grounded in uploaded documents.
+[![CI](https://github.com/Redouane-Maamri/Application-de-recherche-documentaire/actions/workflows/ci.yml/badge.svg)](https://github.com/Redouane-Maamri/Application-de-recherche-documentaire/actions/workflows/ci.yml)
 
-## Project Objectives
+## Features
 
-- Automatically extract and process text from PDF documents.
-- Classify documents into predefined categories using Machine Learning.
-- Generate semantic embeddings and index document chunks.
-- Retrieve relevant passages based on user questions.
-- Generate contextual answers with document and page references.
-- Run AI inference locally without relying on paid external AI APIs.
+The interface has two pages, designed for non-technical users:
 
-## Core Features
-
-### 1. Document Processing
-- PDF text extraction.
-- Text cleaning and chunking.
-- Document ingestion pipeline.
-
-### 2. Document Classification
-- TF-IDF feature extraction.
-- Logistic Regression classification.
-- Document categories: Academic, Technical, Business, Administrative and Legal.
-
-### 3. Retrieval-Augmented Generation
-- Local embeddings using Nomic Embed Text.
-- Vector storage and semantic retrieval with ChromaDB.
-- Answer generation using Qwen 2.5 3B through Ollama.
-- Source-grounded answers with document references.
-
-### 4. User Interface
-- PDF upload.
-- Document interaction.
-- Question answering through a Streamlit application.
-
-## Technology Stack
-
-| Component | Technology |
+| Page | What the user can do |
 |---|---|
-| Programming language | Python |
-| Machine Learning | Scikit-learn |
-| Text extraction | PyPDF |
-| Embeddings | Nomic Embed Text |
-| Vector database | ChromaDB |
-| Local LLM | Qwen 2.5 3B |
-| Model runtime | Ollama |
-| User interface | Streamlit |
-| Testing | Pytest |
+| **Ask** | Ask questions in French or English; the answer appears live and lists its **sources** (file and page, with the passage); restrict the search to some documents or document types; DocuMind says so when the answer is not in the documents |
+| **My documents** | Add PDFs (checked automatically: PDF only, 25 MB max, duplicates refused); each document is **sorted by type** (academic, technical, business, administrative, legal, or uncategorized); search, change a type, delete |
 
-FastAPI, automated CI and additional quality controls are planned development milestones.
+Behind the interface: grounded answers with citations, a relevance threshold before calling the LLM,
+a prompt-injection filter that removes sentences addressed to the AI (tested: 4/4 hidden instructions resisted), and a JSONL audit log of every question,
+upload, correction and deletion.
 
-## Installation and Usage
+For the project defence, two technical pages are kept out of the menu but reachable by URL:
+`/classifier` (model comparison, confusion matrix, training data, retraining, index maintenance) and
+`/evaluation` (measured RAG results and run comparison).
 
-Requirements: Python 3.11 and [Ollama](https://ollama.com) running locally.
+## Quick start
+
+### Option A — Docker (one command)
 
 ```bash
-# 1. Pull the local models
-ollama pull qwen2.5:3b
-ollama pull nomic-embed-text
+docker compose up --build
+```
 
-# 2. Create the environment and install pinned dependencies
-python3.11 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+Open <http://localhost:8501>. The first start pulls `qwen2.5:3b` (~1.9 GB) and `nomic-embed-text`
+(~270 MB) into a persistent volume. Then click **Try with examples** on the Ask page.
 
-# 3. Build the classifier (dataset + model are generated, not versioned)
-python -m src.classifier.preprocessing
-python -m src.classifier.train
+On macOS, Docker cannot use the Apple GPU, so generation is faster with the native Ollama app:
 
-# 4. Run the tests and start the application
-python -m pytest
+```bash
+OLLAMA_HOST=http://host.docker.internal:11434 docker compose up --build --no-deps app
+```
+
+### Option B — Local Python
+
+Requirements: Python 3.11 and [Ollama](https://ollama.com).
+
+```bash
+ollama pull qwen2.5:3b && ollama pull nomic-embed-text
+python3.11 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\Activate.ps1
+pip install -r requirements-dev.txt
+python -m src.classifier.train        # builds models/document_classifier.joblib
 streamlit run app.py
 ```
 
-Generated files (`chroma_db/`, `models/*.joblib`, `data/training/processed_documents.csv`) and uploaded documents (`data/documents/`) are local only and are not committed. Never commit personal documents.
+Generated files (`chroma_db/`, `models/*.joblib`, `logs/`) and uploaded documents (`data/documents/`)
+stay local and are never committed. **Never commit personal documents.**
 
-## Project Architecture
+## Architecture
 
-The application is organized around two complementary processing components:
+```mermaid
+flowchart LR
+    U[User] --> UI[Streamlit UI<br/>Assistant · Library · Classifier · Evaluation]
 
-- **Document Classification:** predicts the category of an uploaded document.
-- **RAG Pipeline:** retrieves relevant document passages and generates answers grounded in their content.
+    subgraph Ingestion
+        UI -->|PDF| V[Validation<br/>type, size, pages, SHA-256]
+        V --> X[pypdf text extraction<br/>page by page]
+        X --> C[Classifier<br/>segments → model → category or uncertain]
+        X --> K[Chunking<br/>1000 chars, overlap 150]
+        K --> E1[nomic-embed-text<br/>via Ollama]
+    end
 
-Both components contribute to the document research workflow.
+    E1 --> DB[(ChromaDB<br/>cosine · chunks + source, page, category)]
+    C --> R[(SQLite registry<br/>documents, categories)]
+    C -.category.-> DB
 
-## Team Members
+    subgraph Question answering
+        UI -->|question + filters| E2[Question embedding]
+        E2 --> S[Top-5 of 15 candidates<br/>max 3 per document]
+        DB --> S
+        S --> G{Best distance<br/>≤ 0.45?}
+        G -->|no| NF[Not found in documents]
+        G -->|yes| P[Numbered context<br/>9,000-char budget]
+        P --> L[qwen2.5:3b via Ollama<br/>streaming]
+        L --> CI[Citations n → file + page]
+    end
+
+    CI --> UI
+    NF --> UI
+    UI --> LOG[(Audit log<br/>logs/*.jsonl)]
+```
+
+**Path of a question:** the question is embedded with `nomic-embed-text`; ChromaDB returns 15 candidate
+chunks (restricted to the selected documents/categories), of which the 5 best are kept with at most 3
+per document. If even the best chunk is too far (cosine distance > 0.45), DocuMind answers "not found"
+without calling the LLM. Otherwise the chunks are numbered `[1]…[5]` inside a `<documents>` block,
+`qwen2.5:3b` answers citing those numbers, and the numbers are replaced by `[Source: file, page N]`.
+
+## Measured results
+
+### Question answering (30 reference questions)
+
+Fictional FR/EN corpus (4 PDFs, 14 pages) plus 7 distractor PDFs, 633 chunks. Full reports:
+[baseline](results/eval/baseline.md) · [after improvements](results/eval/after_guardrails.md) ·
+[comparison](results/eval/comparison_baseline_vs_guardrails.md).
+
+| Metric | Baseline | Current | Change |
+|---|---|---|---|
+| Overall accuracy (3 runs) | 90% | **93–97%** | +3 to +7 pts |
+| Answer accuracy (answerable questions) | 88% | **92–96%** | +4 to +8 pts |
+| Citation accuracy (correct file and page) | 16% | **64–76%** | +48 to +60 pts |
+| False refusals | 12% | **0%** | −12 pts |
+| Correct abstentions (unanswerable questions) | 100% | 100% | = |
+| Cross-document questions | 33% | 67% | +34 pts |
+| Recall@5 (expected page retrieved) | 100% | 100% | = |
+| Median / p95 latency | 4.5 s / 9.6 s | 5.9 s / 11.9 s | +1.4 s (5 passages instead of 3) |
+
+What changed and why is documented with ablation runs (`results/eval/ablation_*.md`): sending 5
+passages instead of 3 fixed cross-document questions; numbered citations raised citation accuracy;
+citation accuracy varies between runs (76% and 64% on two runs with identical retrieved passages: the 3B model does not always follow the citation format); nomic task prefixes were tested and **rejected** (Recall@5 100% → 96%); cosine vs L2 gives identical
+rankings (normalized embeddings).
+
+### Document classifier
+
+[Full report](results/classifier/report.md). Leave-one-document-out on the current 7 training documents:
+
+| Model | Macro-F1 |
+|---|---|
+| Baseline (class prior, no learning) | 0.20 |
+| TF-IDF + Complement Naive Bayes | 0.49 |
+| TF-IDF + Logistic Regression (previous model) | 0.72 |
+| TF-IDF + Linear SVM | 0.72 |
+| **nomic embeddings + Logistic Regression (selected)** | **0.84** |
+
+The previous figure "F1 = 1.0" came from 2-fold cross-validation on 7 documents and was not meaningful.
+
+## Project deliverables
+
+| Deliverable | File |
+|---|---|
+| Written report (PDF, 19 pages) | [docs/rapport/DocuMind_AI_Rapport.pdf](docs/rapport/DocuMind_AI_Rapport.pdf) |
+| Defence slides | [docs/soutenance/DocuMind_AI_Soutenance.pptx](docs/soutenance/DocuMind_AI_Soutenance.pptx) |
+| Defence preparation (demo script, questions) | [docs/soutenance.md](docs/soutenance.md) |
+| Weekly reports | [docs/suivi/](docs/suivi/) and `fiche-semaine-1-*.md` |
+| Evaluation results | [results/eval/](results/eval/) · [results/classifier/report.md](results/classifier/report.md) |
+
+## Evaluation methodology
+
+**RAG** — `data/eval/questions.jsonl` holds 30 questions (14 factual, 4 filtered to one document,
+4 multi-passage, 3 cross-document, 5 unanswerable) with the expected document/page and the facts the
+answer must contain. The corpus is generated from Markdown (`scripts/build_sample_corpus.py`) so every
+fact has a known page. The harness uses its own index (`chroma_eval/`).
+
+```bash
+python -m evaluation.run_rag --tag mytest           # full run → results/eval/mytest.{json,md}
+python -m evaluation.run_rag --retrieval-only       # retrieval metrics only (no LLM)
+python -m evaluation.run_rag --sample 3             # 3 random cases, printed (live demo)
+python -m evaluation.compare baseline mytest        # side-by-side table
+python -m evaluation.injection_test               # prompt-injection test (hidden instructions in a PDF)
+```
+
+Fact matching and refusal detection are keyword heuristics; all answers are stored in the JSON reports
+for manual review.
+
+**Classifier** — each document is split into ≤ 8 segments of ~2,000 characters, weighted so that every
+document counts once. Cross-validation is **grouped by document** (no segment of a test document is
+seen in training): leave-one-document-out below 5 documents per class, stratified group 5-fold × 3
+above, plus a 20% held-out test set from 30 documents. The "uncertain" threshold is the 10th percentile
+of the confidence of correct out-of-fold predictions. A retrained model replaces the current one only
+if its macro-F1 does not drop by more than 0.02.
+
+```bash
+python -m src.classifier.add_document file.pdf technical --language en \
+    --source-url https://... --license "CC BY 4.0"
+python -m src.classifier.train            # compare models, write results/classifier/report.md
+```
+
+## Project structure
+
+```
+app.py                     Streamlit entry point (navigation)
+ui/                        Pages: assistant (Ask), library (My documents), hidden classifier and evaluation pages
+src/
+  documind/config.py       All settings, from environment variables (see .env.example)
+  documind/registry.py     SQLite registry of indexed documents
+  documind/audit.py        JSONL audit log
+  pipeline.py              Validation, ingestion, upload / delete / recategorize / rebuild
+  ingest.py                PDF extraction and chunking
+  vector_store.py          Embeddings, ChromaDB storage, filtered retrieval
+  rag.py                   Context building, generation, citations, abstention
+  classifier/              dataset, models, train, predict, add_document
+evaluation/                RAG evaluation harness, metrics, comparison
+scripts/                   Sample corpus builder
+data/sample/               Fictional demo/evaluation PDFs (+ Markdown sources)
+data/eval/                 Reference questions
+data/training/             Classifier training PDFs and labels.csv (public documents only)
+results/                   Evaluation and classifier reports (versioned)
+tests/                     Unit, integration and UI tests (Ollama mocked)
+```
+
+## Quality
+
+```bash
+ruff check .          # lint
+mypy                  # type checking
+pytest --cov          # 78 tests: unit, integration (real ChromaDB, fake embeddings), UI (AppTest)
+```
+
+The same checks, a Docker build and a container health check run in GitHub Actions on every push and
+pull request. Tests run on temporary folders (`tests/conftest.py`) and never touch local data.
+
+## Configuration
+
+Every setting has a default and can be overridden with an environment variable — see
+[.env.example](.env.example) (models, Ollama host, chunking, top-k, abstention threshold, upload limits,
+paths).
+
+## Limitations
+
+- **Classifier data**: only 7 training documents (3 classes); scores have a high variance and 2 of the 3
+  in-scope sample documents are labelled *uncertain*. Target: 15–25 public documents per class.
+- **Evaluation corpus**: synthetic and small (4 documents); results validate the pipeline, not real-world
+  performance on long professional documents.
+- **One remaining RAG failure** (q24): the model answers one half of a two-document question.
+- **Run-to-run variation**: the model's citation format is not always followed (64–76%).
+- **Heuristic scoring**: fact matching and refusal detection use keywords.
+- **Scanned PDFs** are rejected (no OCR); tables and figures are read as plain text.
+- **Latency**: 5–12 s per answer on a laptop CPU/GPU with a 3B model.
+- **Single user**: no authentication (out of scope, local application).
+
+## Team
 
 | Member | GitHub | Responsibility |
 |---|---|---|
-| Redouane Maamri | [@redouanemaamri](https://github.com/redouanemaamri) | AI and Backend Engineering |
-| Mouad Sekoumi | [@mouadsekkoumi](https://github.com/mouadsekkoumi) | Evaluation and Application Engineering |
+| Redouane Maamri | [@Redouane-Maamri](https://github.com/Redouane-Maamri) | AI and Backend Engineering |
+| Mouad Sekkoumi | [@mouadsekkoumi](https://github.com/mouadsekkoumi) | Evaluation and Application Engineering |
 
-## Project Information
+**Workflow**: one branch per feature (`feat/...`), pull request reviewed by the other member before
+merging into `main`, CI must be green, no force-push, no generated or personal files in Git.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the step-by-step workflow and the remaining tasks.
 
-- **Project:** DocuMind AI
-- **Institution:** EMSI
-- **Project duration:** 3 weeks
-- **Project type:** Machine Learning and Retrieval-Augmented Generation
+## Project information
 
-**Catalogue number:** To be completed according to the official project catalogue.
-
-## Development Status
-
-The initial PDF ingestion, local RAG pipeline, Streamlit interface and document classification components have been developed.
-
-The project is being progressively improved through a structured three-week development plan covering API development, evaluation, testing, continuous integration and documentation.
-
-## License
+- **Project:** DocuMind AI — **Institution:** EMSI — **Duration:** 3 weeks
+- **Type:** Machine Learning and Retrieval-Augmented Generation
 
 Academic project developed for educational purposes.
+
+
+Add-Content -Path README.md -Encoding UTF8 -Value @'
+
+## Troubleshooting (Windows)
+
+Problems met while installing the project on a clean Windows machine, and their fixes:
+
+| Problem | Fix |
+|---|---|
+| `winget` or `py` not recognised in PowerShell | Install Python 3.11 from python.org ("Windows installer (64-bit)") and tick "Add python.exe to PATH" |
+| `python --version` still shows 3.10 after installing 3.11 | Delete `.venv` and recreate it with the full path: `& "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m venv .venv` |
+| `Activate.ps1` refused ("l'exécution de scripts est désactivée") | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then activate again |
+| `&&` gives an error in Windows PowerShell 5 | Run the commands one by one |
+| pandas or numpy fail to install | The project requires Python 3.11 or newer |

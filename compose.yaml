@@ -1,0 +1,54 @@
+# One-command launch:  docker compose up --build
+# Then open http://localhost:8501
+#
+# Faster on macOS (Docker cannot use the Apple GPU): run Ollama natively and skip
+# the ollama services:
+#   OLLAMA_HOST=http://host.docker.internal:11434 docker compose up --build --no-deps app
+
+services:
+  ollama:
+    image: ollama/ollama:0.12.6
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  ollama-init:
+    # Pulls the two models once; they persist in the ollama-models volume.
+    image: ollama/ollama:0.12.6
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["ollama pull ${DOCUMIND_CHAT_MODEL:-qwen2.5:3b} && ollama pull ${DOCUMIND_EMBED_MODEL:-nomic-embed-text}"]
+    restart: "no"
+
+  app:
+    build: .
+    image: documind-ai:latest
+    ports:
+      - "8501:8501"
+    environment:
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+      DOCUMIND_CHAT_MODEL: ${DOCUMIND_CHAT_MODEL:-qwen2.5:3b}
+      DOCUMIND_EMBED_MODEL: ${DOCUMIND_EMBED_MODEL:-nomic-embed-text}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - documind-index:/app/chroma_db
+      - documind-documents:/app/data/documents
+      - documind-logs:/app/logs
+    depends_on:
+      ollama-init:
+        condition: service_completed_successfully
+
+volumes:
+  ollama-models:
+  documind-index:
+  documind-documents:
+  documind-logs:

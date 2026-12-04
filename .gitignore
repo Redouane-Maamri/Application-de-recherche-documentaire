@@ -38,3 +38,13 @@ logs/
 htmlcov/
 .mypy_cache/
 .ruff_cache/
+
+# Isolated index used by the evaluation harness
+chroma_eval/
+
+# Local tool settings
+.claude/
+
+# Report build intermediates
+docs/rapport/source/body.built.html
+docs/rapport/source/*.pdf
