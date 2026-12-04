@@ -19,7 +19,7 @@ The interface has two pages, designed for non-technical users:
 | **My documents** | Add PDFs (checked automatically: PDF only, 25 MB max, duplicates refused); each document is **sorted by type** (academic, technical, business, administrative, legal, or uncategorized); search, change a type, delete |
 
 Behind the interface: grounded answers with citations, a relevance threshold before calling the LLM,
-passages treated as untrusted data (prompt-injection rule), and a JSONL audit log of every question,
+a prompt-injection filter that removes sentences addressed to the AI (tested: 4/4 hidden instructions resisted), and a JSONL audit log of every question,
 upload, correction and deletion.
 
 For the project defence, two technical pages are kept out of the menu but reachable by URL:
@@ -136,6 +136,16 @@ rankings (normalized embeddings).
 
 The previous figure "F1 = 1.0" came from 2-fold cross-validation on 7 documents and was not meaningful.
 
+## Project deliverables
+
+| Deliverable | File |
+|---|---|
+| Written report (PDF, 19 pages) | [docs/rapport/DocuMind_AI_Rapport.pdf](docs/rapport/DocuMind_AI_Rapport.pdf) |
+| Defence slides | [docs/soutenance/DocuMind_AI_Soutenance.pptx](docs/soutenance/DocuMind_AI_Soutenance.pptx) |
+| Defence preparation (demo script, questions) | [docs/soutenance.md](docs/soutenance.md) |
+| Weekly reports | [docs/suivi/](docs/suivi/) and `fiche-semaine-1-*.md` |
+| Evaluation results | [results/eval/](results/eval/) · [results/classifier/report.md](results/classifier/report.md) |
+
 ## Evaluation methodology
 
 **RAG** — `data/eval/questions.jsonl` holds 30 questions (14 factual, 4 filtered to one document,
@@ -148,6 +158,7 @@ python -m evaluation.run_rag --tag mytest           # full run → results/eval/
 python -m evaluation.run_rag --retrieval-only       # retrieval metrics only (no LLM)
 python -m evaluation.run_rag --sample 3             # 3 random cases, printed (live demo)
 python -m evaluation.compare baseline mytest        # side-by-side table
+python -m evaluation.injection_test               # prompt-injection test (hidden instructions in a PDF)
 ```
 
 Fact matching and refusal detection are keyword heuristics; all answers are stored in the JSON reports

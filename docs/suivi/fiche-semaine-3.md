@@ -20,7 +20,7 @@
 | Tests et qualité | 78 tests réussis, couverture 66 %, mypy et ruff sans erreur | `tests/`, `pyproject.toml` |
 | Évaluation chiffrée | Banc sur 30 questions, 5 ablations, test d'injection de prompt | `evaluation/`, `results/eval/` |
 | Compte rendu | Rédigé (19 pages) | `docs/rapport/DocuMind_AI_Rapport.pdf` |
-| Préparation de la soutenance | Plan, script de démonstration, questions probables, diapositives | `docs/soutenance.md` |
+| Préparation de la soutenance | Plan, script de démonstration, questions probables ; 13 diapositives | `docs/soutenance.md`, `docs/soutenance/DocuMind_AI_Soutenance.pptx` |
 
 ## 3. Progression mesurée entre L2 et L3
 
