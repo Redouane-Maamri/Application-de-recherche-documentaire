@@ -54,3 +54,6 @@ def test_diversify_fills_up_when_only_one_document_exists():
 def test_validate_pdf_bytes_rejects_empty_file():
     with pytest.raises(InvalidDocumentError):
         validate_pdf_bytes(b"")
+
+
+    
