@@ -133,6 +133,9 @@ rankings (normalized embeddings).
 | TF-IDF + Logistic Regression (previous model) | 0.72 |
 | TF-IDF + Linear SVM | 0.72 |
 | **nomic embeddings + Logistic Regression (selected)** | **0.84** |
+| TF-IDF + neural network written in NumPy, trained from scratch | 0.84 |
+
+The neural network (`src/classifier/neural.py`: one hidden layer, hand-written backpropagation and Adam, gradient checked in the tests) ties with the embeddings but overfits: it gets 1 of 4 sample documents right (2 for the selected model) and is overconfident on unseen types, so the simpler model is kept on ties.
 
 The previous figure "F1 = 1.0" came from 2-fold cross-validation on 7 documents and was not meaningful.
 
@@ -205,7 +208,7 @@ tests/                     Unit, integration and UI tests (Ollama mocked)
 ```bash
 ruff check .          # lint
 mypy                  # type checking
-pytest --cov          # 78 tests: unit, integration (real ChromaDB, fake embeddings), UI (AppTest)
+pytest --cov          # 82 tests: unit, integration (real ChromaDB, fake embeddings), UI (AppTest)
 ```
 
 The same checks, a Docker build and a container health check run in GitHub Actions on every push and

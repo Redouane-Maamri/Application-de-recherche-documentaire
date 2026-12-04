@@ -25,7 +25,7 @@ Démo **en direct sur l'application conteneurisée** (une démo enregistrée lim
 | 6 | Évaluation : protocole | 30 questions (5 types), corpus fictif FR/EN + 7 distracteurs (633 passages), page attendue connue, une commande pour tout relancer | Mouad | 0:45 |
 | 7 | Résultats L2 → L3 | Exactitude 90 → **93–97 %** (3 exécutions) ; citations 16 → **64–76 %** ; refus à tort 12 → **0 %** ; questions croisées 33 → 67 % ; latence 4,5 → 5,9 s | Mouad | 1:00 |
 | 8 | Choix comparés | Préfixes nomic **testés et rejetés** (Recall@5 100 → 96 %) ; cosinus = L2 ; 5 passages au lieu de 3 ; citations numérotées | Redouane | 0:45 |
-| 9 | Classifieur | « F1 = 1,0 » initial était faux (2 plis sur 7 docs) → mesure correcte 0,72 ; 5 modèles comparés, embeddings 0,84 ; « non classé » pour les CV/factures ; **limite : 7 documents** [à mettre à jour après le jeu de données] | Mouad | 0:45 |
+| 9 | Classifieur | « F1 = 1,0 » initial était faux (2 plis sur 7 docs) → mesure correcte 0,72 ; 6 modèles comparés, embeddings 0,84, réseau de neurones NumPy entraîné de zéro 0,84 aussi mais sur-appris (1/4 sur le corpus d'exemple) ; « non classé » pour les CV/factures ; **limite : 7 documents** [à mettre à jour après le jeu de données] | Mouad | 0:45 |
 | 10 | Qualité et déploiement | 78 tests, couverture 66 %, mypy, ruff ; Docker en une commande ; CI GitHub Actions | Mouad | 0:30 |
 | 11 | Limites et suite | Citations variables (modèle 3B), corpus fictif, peu de données classifieur, pas d'OCR ni d'API. Pistes classées par priorité | Redouane | 0:45 |
 | 12 | Organisation | Branches + pull requests relues par l'autre, répartition des tâches. Merci — questions | Les deux | 0:15 |
@@ -103,6 +103,7 @@ Chacun doit pouvoir répondre seul. Le nom indique qui prépare la réponse en p
 | Pourquoi un corpus fictif ? | Faits et pages connus à l'avance, pas de données personnelles, licence maîtrisée (alternative de repli prévue au cadrage). Limite : moins représentatif. |
 | Comment savez-vous qu'une réponse est correcte ? | Mots-clés attendus (avec variantes FR/EN) ; c'est une heuristique, donc toutes les réponses sont sauvegardées et relues. On a d'ailleurs corrigé deux faux négatifs du détecteur. |
 | Pourquoi les citations varient entre 64 et 76 % ? | Même passages, deux exécutions : le modèle 3B ne respecte pas toujours le format. Piste : vérifier automatiquement le passage cité. |
+| Vous deviez entraîner un modèle vous-mêmes : qu'avez-vous entraîné ? | Le LLM et les embeddings sont pré-entraînés : nous les utilisons. Nous entraînons le classifieur de types de documents (6 modèles comparés), dont un réseau de neurones écrit et entraîné de zéro en NumPy : forward, rétropropagation, Adam, gradient vérifié par différences finies. Entraîner un LLM de zéro est hors de portée d'un portable de 8 Go. |
 | Le classifieur annonçait F1 = 1,0 : qu'est-ce qui a changé ? | Ce score venait de 2 plis sur 7 documents. Avec une validation groupée par document, le même modèle fait 0,72 ; le meilleur (embeddings) 0,84. |
 | Qu'est-ce qu'une fuite de données ici ? | Des segments d'un même document dans l'entraînement et le test. On groupe la validation par document pour l'éviter. |
 | Comment l'application se lance-t-elle sur une autre machine ? | `docker compose up --build` : Ollama, téléchargement des modèles, application. Testé sur [machine de Mouad]. |

@@ -46,7 +46,7 @@ Retrouver une information précise dans plusieurs PDF (cours, rapports, manuels,
 | Distance cosinus | Distance L2 (défaut de Chroma) | Classements identiques mesurés (ablations B et C) car les vecteurs sont normalisés ; le cosinus rend le seuil de pertinence interprétable |
 | 5 passages, max. 3 par document | 3 passages (version initiale) | Les questions croisant deux documents passent de 33 % à 67 % ; coût : +1,4 s de latence médiane |
 | Citations numérotées `[n]` | Demander au modèle d'écrire le nom de fichier | Exactitude des citations de 16 % à 64–76 % : un modèle 3B recopie mal les noms longs |
-| Classifieur choisi par comparaison | TF-IDF + régression logistique imposé d'avance | Comparaison de 5 modèles (§3.2) ; les embeddings déjà calculés pour le RAG donnent le meilleur macro-F1 sans dépendance supplémentaire |
+| Classifieur choisi par comparaison | TF-IDF + régression logistique imposé d'avance | Comparaison de 6 modèles (§3.2), dont un réseau de neurones entraîné de zéro en NumPy ; les embeddings déjà calculés pour le RAG donnent le meilleur macro-F1 sans dépendance supplémentaire |
 | Streamlit (appel direct des modules) | FastAPI + client web | Un seul processus, plus simple à conteneuriser ; limite : pas d'API réutilisable (§4) |
 | Corpus d'évaluation fictif généré | Documents publics réels | Pages et faits connus à l'avance, aucune donnée personnelle, licence maîtrisée ; limite : moins représentatif (§4) |
 
@@ -93,14 +93,15 @@ Retrouver une information précise dans plusieurs PDF (cours, rapports, manuels,
 | TF-IDF + régression logistique (modèle initial) | 0,72 |
 | TF-IDF + SVM linéaire | 0,72 |
 | **Embeddings nomic + régression logistique (retenu)** | **0,84** |
+| TF-IDF + réseau de neurones écrit en NumPy, entraîné de zéro | 0,84 |
 
 *Tableau 2 — Comparaison des modèles (`results/classifier/report.md`).*
 
-**Analyse.** Le score « F1 = 1,0 » annoncé au départ provenait d'une validation croisée à 2 plis sur 7 documents et n'était pas significatif ; la mesure correcte du même modèle donne 0,72. Le seul document mal classé est un carrousel technique très court prédit « académique ». Sur des documents hors des trois classes (CV, facture, contrat), le modèle répond désormais « non classé » au lieu de se tromper avec assurance. En revanche, 2 des 3 documents d'exemple appartenant aux classes connues sont aussi « non classés » : avec 7 documents, toutes les confiances restent faibles (0,34 à 0,40 sur ces exemples, seuil 0,38). **[À compléter avec les résultats après ajout des documents publics (tâche `data/classifier-dataset`)]**
+**Analyse.** Le réseau de neurones (`src/classifier/neural.py`, une couche cachée, rétropropagation et Adam écrits à la main) égale les embeddings, mais il ne classe qu'un document d'exemple sur 4 et reste très confiant hors de ses classes : à égalité, le modèle le plus simple est retenu. Le score « F1 = 1,0 » annoncé au départ provenait d'une validation croisée à 2 plis sur 7 documents et n'était pas significatif ; la mesure correcte du même modèle donne 0,72. Le seul document mal classé est un carrousel technique très court prédit « académique ». Sur des documents hors des trois classes (CV, facture, contrat), le modèle répond désormais « non classé » au lieu de se tromper avec assurance. En revanche, 2 des 3 documents d'exemple appartenant aux classes connues sont aussi « non classés » : avec 7 documents, toutes les confiances restent faibles (0,34 à 0,40 sur ces exemples, seuil 0,38). **[À compléter avec les résultats après ajout des documents publics (tâche `data/classifier-dataset`)]**
 
 ### 3.3 Qualité logicielle
 
-78 tests automatisés (unitaires, intégration sur une vraie base ChromaDB avec embeddings simulés, interface avec Streamlit AppTest), couverture mesurée de 66 %, typage vérifié par mypy, lint par ruff. L'image Docker (1,2 Go) a été construite et testée : application saine, import d'un PDF et réponse correcte via Ollama.
+82 tests automatisés (unitaires, intégration sur une vraie base ChromaDB avec embeddings simulés, interface avec Streamlit AppTest), couverture mesurée de 66 %, typage vérifié par mypy, lint par ruff. L'image Docker (1,2 Go) a été construite et testée : application saine, import d'un PDF et réponse correcte via Ollama.
 
 ---
 

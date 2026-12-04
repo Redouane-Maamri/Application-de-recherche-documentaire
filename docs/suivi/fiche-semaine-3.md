@@ -17,7 +17,7 @@
 | --- | --- | --- |
 | Lancement en une commande sur une machine vierge | Image construite et testée : conteneur sain, import d'un PDF et réponse correcte | `Dockerfile`, `compose.yaml` ; `docker compose up --build` |
 | Intégration continue | Configurée : lint, typage, tests, construction de l'image, test de santé ; s'exécute à l'ouverture des pull requests | `.github/workflows/ci.yml` |
-| Tests et qualité | 78 tests réussis, couverture 66 %, mypy et ruff sans erreur | `tests/`, `pyproject.toml` |
+| Tests et qualité | 82 tests réussis, couverture 66 %, mypy et ruff sans erreur | `tests/`, `pyproject.toml` |
 | Évaluation chiffrée | Banc sur 30 questions, 5 ablations, test d'injection de prompt | `evaluation/`, `results/eval/` |
 | Compte rendu | Rédigé (19 pages) | `docs/rapport/DocuMind_AI_Rapport.pdf` |
 | Préparation de la soutenance | Plan, script de démonstration, questions probables ; 13 diapositives | `docs/soutenance.md`, `docs/soutenance/DocuMind_AI_Soutenance.pptx` |
@@ -32,7 +32,7 @@
 | Abstentions correctes | 100 % | 100 % |
 | Questions croisant deux documents | 33 % | 67–100 % |
 | Latence médiane | 4,5 s | 5,3–6,0 s |
-| Classifieur (macro-F1, sans fuite) | 0,72 | 0,84 (5 modèles comparés) |
+| Classifieur (macro-F1, sans fuite) | 0,72 | 0,84 (6 modèles comparés, dont un réseau de neurones entraîné de zéro) |
 | Test d'injection de prompt | — | 2/4 avec le prompt seul, 4/4 avec le filtre |
 
 Principales modifications : 5 passages au lieu de 3 (au plus 3 par document), citations numérotées converties en fichier et page, seuil de pertinence, filtre anti-injection, validation des fichiers, journal d'audit, classifieur évalué par document avec un seuil « non classé », interface réduite à deux pages.
