@@ -25,7 +25,7 @@ Démo **en direct sur l'application conteneurisée** (une démo enregistrée lim
 | 6 | Évaluation : protocole | 30 questions (5 types), corpus fictif FR/EN + 7 distracteurs (633 passages), page attendue connue, une commande pour tout relancer | Mouad | 0:45 |
 | 7 | Résultats L2 → L3 | Exactitude 90 → **93–97 %** (3 exécutions) ; citations 16 → **64–76 %** ; refus à tort 12 → **0 %** ; questions croisées 33 → 67 % ; latence 4,5 → 5,9 s | Mouad | 1:00 |
 | 8 | Choix comparés | Préfixes nomic **testés et rejetés** (Recall@5 100 → 96 %) ; cosinus = L2 ; 5 passages au lieu de 3 ; citations numérotées | Redouane | 0:45 |
-| 9 | Classifieur | « F1 = 1,0 » initial était faux (2 plis sur 7 docs) → mesure correcte 0,72 ; 6 modèles comparés, embeddings 0,84, réseau de neurones NumPy entraîné de zéro 0,84 aussi mais sur-appris (1/4 sur le corpus d'exemple) ; « non classé » pour les CV/factures ; **limite : 7 documents** [à mettre à jour après le jeu de données] | Mouad | 0:45 |
+| 9 | Classifieur | Données : 7 → **38 documents publics, 5 types**, source et licence pour chacun ; 6 modèles comparés en validation croisée groupée : embeddings 0,75, réseau de neurones NumPy entraîné de zéro 0,67, référence 0,09 ; **jeu de test séparé 8/8**, corpus d'exemple 3/4 ; avant, tout était « non classé » (probabilités presque uniformes, C = 1 → C = 100) | Mouad | 0:45 |
 | 10 | Qualité et déploiement | 78 tests, couverture 66 %, mypy, ruff ; Docker en une commande ; CI GitHub Actions | Mouad | 0:30 |
 | 11 | Limites et suite | Citations variables (modèle 3B), corpus fictif, peu de données classifieur, pas d'OCR ni d'API. Pistes classées par priorité | Redouane | 0:45 |
 | 12 | Organisation | Branches + pull requests relues par l'autre, répartition des tâches. Merci — questions | Les deux | 0:15 |
@@ -54,13 +54,13 @@ OLLAMA_HOST=http://host.docker.internal:11434 docker compose up --build --no-dep
 | Temps | Action | Ce qu'on dit |
 |---|---|---|
 | 0:00 | Montrer le terminal : `docker compose ps` | « L'application tourne dans Docker, lancée en une commande. » |
-| 0:20 | **My documents** → importer `aquasense_manual_en.pdf` | « Le fichier est vérifié, classé, puis indexé page par page. » |
+| 0:20 | **My documents** → importer `aquasense_manual_en.pdf` | « Le fichier est vérifié, puis notre classifieur prédit son type : Technique, 74 % de confiance, avec le score de chaque type. Ensuite il est indexé page par page. » |
 | 0:50 | Cliquer **Try with examples** (ou importer les 3 autres PDF) | « Quatre documents en français et en anglais. » |
 | 1:10 | **Ask** : « What is the replacement part number of the AquaSense membrane? » → ouvrir **Sources** | « La réponse cite le fichier et la page ; on peut vérifier le passage. » |
 | 1:50 | « Combien de jours de télétravail par semaine sont autorisés chez Atlas Conseil ? » | « Question en français, réponse dans la langue de la question. » |
 | 2:30 | « What is the price of the AquaSense 300? » | « L'information n'existe pas : l'assistant le dit au lieu d'inventer. » |
 | 3:00 | Choisir un document dans **Search in** → « De quoi parle ce document ? » | « Sur un document choisi, il lit le document dans l'ordre pour le résumer. » |
-| 3:40 | **My documents** : changer le type d'un document « Uncategorized », montrer le filtre par type dans Ask | « Quand le modèle n'est pas sûr, il dit « non classé » ; l'utilisateur corrige. » |
+| 3:40 | **My documents** : corriger le type de la politique de télétravail (prédite « Juridique » au lieu d'« Administratif »), montrer le filtre par type dans Ask | « Le modèle se trompe sur des types voisins ; l'utilisateur corrige en un clic. Sous le seuil de confiance, il dit « non classé » plutôt que d'inventer. » |
 | 4:10 | Terminal : `python -m evaluation.run_rag --sample 3` (ou onglet **/evaluation**) | « Trois cas du jeu de test tirés au hasard, avec le résultat attendu. » |
 | 5:00 | Retour aux diapos | |
 
@@ -103,8 +103,8 @@ Chacun doit pouvoir répondre seul. Le nom indique qui prépare la réponse en p
 | Pourquoi un corpus fictif ? | Faits et pages connus à l'avance, pas de données personnelles, licence maîtrisée (alternative de repli prévue au cadrage). Limite : moins représentatif. |
 | Comment savez-vous qu'une réponse est correcte ? | Mots-clés attendus (avec variantes FR/EN) ; c'est une heuristique, donc toutes les réponses sont sauvegardées et relues. On a d'ailleurs corrigé deux faux négatifs du détecteur. |
 | Pourquoi les citations varient entre 64 et 76 % ? | Même passages, deux exécutions : le modèle 3B ne respecte pas toujours le format. Piste : vérifier automatiquement le passage cité. |
-| Vous deviez entraîner un modèle vous-mêmes : qu'avez-vous entraîné ? | Le LLM et les embeddings sont pré-entraînés : nous les utilisons. Nous entraînons le classifieur de types de documents (6 modèles comparés), dont un réseau de neurones écrit et entraîné de zéro en NumPy : forward, rétropropagation, Adam, gradient vérifié par différences finies. Entraîner un LLM de zéro est hors de portée d'un portable de 8 Go. |
-| Le classifieur annonçait F1 = 1,0 : qu'est-ce qui a changé ? | Ce score venait de 2 plis sur 7 documents. Avec une validation groupée par document, le même modèle fait 0,72 ; le meilleur (embeddings) 0,84. |
+| Vous deviez entraîner un modèle vous-mêmes : qu'avez-vous entraîné ? | Le LLM et les embeddings sont pré-entraînés : nous les utilisons. Nous entraînons le classifieur de types de documents sur 38 documents publics (6 modèles comparés, 0,75 en validation croisée, 8/8 sur le jeu de test), dont un réseau de neurones écrit et entraîné de zéro en NumPy : forward, rétropropagation, Adam, gradient vérifié par différences finies. Entraîner un LLM de zéro est hors de portée d'un portable de 8 Go. |
+| Le classifieur annonçait F1 = 1,0 : qu'est-ce qui a changé ? | Ce score venait de 2 plis sur 7 documents. Avec une validation groupée par document, le même modèle fait 0,72. Depuis, le jeu est passé à 38 documents et 5 types : 0,75 en validation croisée et 8/8 sur un jeu de test séparé. |
 | Qu'est-ce qu'une fuite de données ici ? | Des segments d'un même document dans l'entraînement et le test. On groupe la validation par document pour l'éviter. |
 | Comment l'application se lance-t-elle sur une autre machine ? | `docker compose up --build` : Ollama, téléchargement des modèles, application. Testé sur [machine de Mouad]. |
 | Que vérifie la CI ? | Lint (ruff), typage (mypy), 78 tests avec couverture, construction de l'image Docker et test de santé. |
@@ -113,7 +113,9 @@ Chacun doit pouvoir répondre seul. Le nom indique qui prépare la réponse en p
 
 | Question | Réponse courte |
 |---|---|
-| Quelle est la principale limite ? | Les données du classifieur (7 documents au départ) et la fiabilité des citations du modèle 3B. |
+| Quelle est la principale limite ? | La fiabilité des citations du modèle 3B (64–76 %) et un jeu de classification encore petit : 38 documents, un test de 8, deux types homogènes. |
+| D'où viennent les documents d'entraînement ? | 31 PDF publics ajoutés aux 7 de départ : œuvres du gouvernement américain (IRS, NIST, Cour suprême), articles PLOS sous CC BY, RFC, guides sous Licence Ouverte (ANSSI, Insee, impots.gouv), CNIL. Source et licence de chacun dans `data/training/labels.csv`. |
+| Pourquoi tout était « non classé » avant ? | Le modèle ne connaissait que 3 types appris sur 7 documents, et la régression logistique trop régularisée (C = 1) donnait des probabilités presque uniformes, sous le seuil. Avec C = 100, choisi en validation croisée, elles sont informatives : 0,71 quand c'est juste, 0,47 quand c'est faux. |
 | Que feriez-vous avec deux semaines de plus ? | Jeu de données réel, vérification automatique des citations, recherche hybride BM25 + vecteurs, API FastAPI. |
 | Pourquoi pas FastAPI comme prévu ? | Priorité à l'évaluation, Docker et CI ; Streamlit appelle directement les modules. Écart expliqué dans le compte rendu. |
 | Qui a fait quoi ? | Répondre avec les pull requests et les fiches de suivi ; doit être cohérent avec GitHub. |

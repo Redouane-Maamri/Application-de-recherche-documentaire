@@ -124,20 +124,34 @@ rankings (normalized embeddings).
 
 ### Document classifier
 
-[Full report](results/classifier/report.md). Leave-one-document-out on the current 7 training documents:
+[Full report](results/classifier/report.md). **38 labelled documents, 5 types** (academic 8, technical 8,
+administrative 8, legal 8, business 6), in French and English: 7 from the first version and 31 public PDFs
+with their source and licence in [`data/training/labels.csv`](data/training/labels.csv) (US government works,
+PLOS articles under CC BY, RFCs, Etalab Licence Ouverte, CNIL). 8 documents are held out for the final test;
+the 30 others are used for grouped 5-fold cross-validation repeated 3 times:
 
-| Model | Macro-F1 |
+| Model | Macro-F1 (5 types) |
 |---|---|
-| Baseline (class prior, no learning) | 0.20 |
-| TF-IDF + Complement Naive Bayes | 0.49 |
-| TF-IDF + Logistic Regression (previous model) | 0.72 |
-| TF-IDF + Linear SVM | 0.72 |
-| **nomic embeddings + Logistic Regression (selected)** | **0.84** |
-| TF-IDF + neural network written in NumPy, trained from scratch | 0.84 |
+| Baseline (class prior, no learning) | 0.09 |
+| TF-IDF + Complement Naive Bayes | 0.60 |
+| TF-IDF + Logistic Regression | 0.62 |
+| TF-IDF + Linear SVM | 0.67 |
+| TF-IDF + neural network written in NumPy, trained from scratch | 0.67 |
+| **nomic embeddings + Logistic Regression, C=100 (selected)** | **0.75** |
 
-The neural network (`src/classifier/neural.py`: one hidden layer, hand-written backpropagation and Adam, gradient checked in the tests) ties with the embeddings but overfits: it gets 1 of 4 sample documents right (2 for the selected model) and is overconfident on unseen types, so the simpler model is kept on ties.
+- **Held-out test set** (8 documents never used for training or model choice): 8/8 correct.
+- **Independent sample corpus** (4 documents): 3/4 correct (technical 74 %, academic 57 %, business 89 %
+  confidence); the HR teleworking policy is predicted *legal* instead of *administrative*.
+- **Why uploads used to be "Uncategorized"**: the first version knew only 3 types from 7 documents, and the
+  logistic regression's default regularisation (C=1) kept its probabilities almost uniform (median 0.22 for
+  5 types), below the uncertainty threshold. With C=100 they are meaningful (0.71 when right, 0.47 when wrong);
+  threshold 0.46.
+- The neural network (`src/classifier/neural.py`: one hidden layer, hand-written backpropagation and Adam,
+  gradient checked in the tests) is the model the team implemented and trained from scratch; it is competitive
+  with the TF-IDF models but below the embeddings.
+- The first version's "F1 = 1.0" came from 2-fold cross-validation on 7 documents and was not meaningful.
 
-The previous figure "F1 = 1.0" came from 2-fold cross-validation on 7 documents and was not meaningful.
+On upload, the **My documents** page shows the predicted type, its confidence and the score of every type.
 
 ## Project deliverables
 
@@ -208,7 +222,7 @@ tests/                     Unit, integration and UI tests (Ollama mocked)
 ```bash
 ruff check .          # lint
 mypy                  # type checking
-pytest --cov          # 82 tests: unit, integration (real ChromaDB, fake embeddings), UI (AppTest)
+pytest --cov          # 83 tests: unit, integration (real ChromaDB, fake embeddings), UI (AppTest)
 ```
 
 The same checks, a Docker build and a container health check run in GitHub Actions on every push and
@@ -222,8 +236,9 @@ paths).
 
 ## Limitations
 
-- **Classifier data**: only 7 training documents (3 classes); scores have a high variance and 2 of the 3
-  in-scope sample documents are labelled *uncertain*. Target: 15–25 public documents per class.
+- **Classifier data**: 38 documents (6–8 per type); the held-out set has only 8 documents, and two types are
+  homogeneous (business is mostly INSEE outlook notes, administrative mostly US tax forms), so scores are
+  probably optimistic. Neighbouring types are confused (a GDPR guide read as administrative).
 - **Evaluation corpus**: synthetic and small (4 documents); results validate the pipeline, not real-world
   performance on long professional documents.
 - **One remaining RAG failure** (q24): the model answers one half of a two-document question.

@@ -57,7 +57,7 @@ Branch prefixes: `feat/` (feature), `fix/` (bug), `docs/` (documentation, report
 | # | Task | Owner | Branch | Done when |
 |---|---|---|---|---|
 | 1 | Review the open pull requests (eval harness → UI), with real comments | Mouad | — | Each PR approved or changes requested |
-| 2 | Classifier dataset: 15–25 public PDFs per class (academic, technical, business, administrative, legal), source + licence in `labels.csv`, retrain, commit `results/classifier/report.md` | Mouad | `data/classifier-dataset` | `python -m src.classifier.train` passes with ≥ 30 documents and a held-out test set |
+| 2 | Classifier dataset: **first part done** (38 documents, 5 types, held-out set 8/8, branch `feat/classifier-dataset`). Follow-up: add 2–4 varied public PDFs to **business** and **administrative** (company reports, French forms), with source + licence, through the `/classifier` page, then retrain | Mouad | `data/classifier-dataset-2` | Report regenerated; per-class F1 for business and administrative does not drop |
 | 3 | Clean-machine test: clone, `docker compose up --build`, follow the README; fix unclear steps, add a "Troubleshooting" section | Mouad | `docs/install-check` | App reachable on a machine that never ran the project |
 | 4 | Extend the evaluation: 10 harder questions and a document containing a hidden instruction (prompt-injection test); re-run and commit the results | Mouad | `feat/eval-extension` | New results in `results/eval/`, injection resisted or failure analysed |
 | 5 | FastAPI `/ask` and `/documents` endpoints with tests (task T8 of the launch file) | Mouad | `feat/api` | Endpoints tested in CI, documented in the README |

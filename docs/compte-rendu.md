@@ -46,7 +46,7 @@ Retrouver une information précise dans plusieurs PDF (cours, rapports, manuels,
 | Distance cosinus | Distance L2 (défaut de Chroma) | Classements identiques mesurés (ablations B et C) car les vecteurs sont normalisés ; le cosinus rend le seuil de pertinence interprétable |
 | 5 passages, max. 3 par document | 3 passages (version initiale) | Les questions croisant deux documents passent de 33 % à 67 % ; coût : +1,4 s de latence médiane |
 | Citations numérotées `[n]` | Demander au modèle d'écrire le nom de fichier | Exactitude des citations de 16 % à 64–76 % : un modèle 3B recopie mal les noms longs |
-| Classifieur choisi par comparaison | TF-IDF + régression logistique imposé d'avance | Comparaison de 6 modèles (§3.2), dont un réseau de neurones entraîné de zéro en NumPy ; les embeddings déjà calculés pour le RAG donnent le meilleur macro-F1 sans dépendance supplémentaire |
+| Classifieur choisi par comparaison | TF-IDF + régression logistique imposé d'avance | Comparaison de 6 modèles sur 38 documents et 5 types (§3.2), dont un réseau de neurones entraîné de zéro en NumPy ; les embeddings déjà calculés pour le RAG donnent le meilleur macro-F1 (0,75) |
 | Streamlit (appel direct des modules) | FastAPI + client web | Un seul processus, plus simple à conteneuriser ; limite : pas d'API réutilisable (§4) |
 | Corpus d'évaluation fictif généré | Documents publics réels | Pages et faits connus à l'avance, aucune donnée personnelle, licence maîtrisée ; limite : moins représentatif (§4) |
 
@@ -84,24 +84,26 @@ Retrouver une information précise dans plusieurs PDF (cours, rapports, manuels,
 
 ### 3.2 Classification des documents
 
-**Protocole.** Chaque document est découpé en au plus 8 segments de ~2 000 caractères, pondérés pour que chaque document compte une fois. La validation croisée est **groupée par document** (aucun segment d'un document de test n'est vu à l'entraînement) : *leave-one-document-out* avec 7 documents. Un seuil « non classé » est calibré sur les confiances hors échantillon (0,38).
+**Données.** 38 documents étiquetés, 5 types (académique 8, technique 8, administratif 8, juridique 8, commercial 6), en français et en anglais : les 7 documents de la première version et 31 PDF publics dont la source et la licence sont notées dans `data/training/labels.csv` (œuvres du gouvernement américain, articles PLOS sous CC BY, RFC, Licence Ouverte Etalab, CNIL).
 
-| Modèle | Macro-F1 |
+**Protocole.** Chaque document est découpé en au plus 8 segments de ~2 000 caractères, pondérés pour que chaque document compte une fois. 8 documents (20 %, stratifiés) sont mis de côté pour le test final. Sur les 30 autres, validation croisée **groupée par document** (aucun segment d'un document de test vu à l'entraînement), 5 plis stratifiés répétés 3 fois. Un seuil « non classé » est calibré sur les confiances hors échantillon (0,46).
+
+| Modèle | Macro-F1 (5 types) |
 |---|---|
-| Référence sans apprentissage (classe a priori) | 0,20 |
-| TF-IDF + Naive Bayes | 0,49 |
-| TF-IDF + régression logistique (modèle initial) | 0,72 |
-| TF-IDF + SVM linéaire | 0,72 |
-| **Embeddings nomic + régression logistique (retenu)** | **0,84** |
-| TF-IDF + réseau de neurones écrit en NumPy, entraîné de zéro | 0,84 |
+| Référence sans apprentissage (classe a priori) | 0,09 |
+| TF-IDF + Naive Bayes | 0,60 |
+| TF-IDF + régression logistique (modèle initial) | 0,62 |
+| TF-IDF + SVM linéaire | 0,67 |
+| TF-IDF + réseau de neurones écrit en NumPy, entraîné de zéro | 0,67 |
+| **Embeddings nomic + régression logistique, C = 100 (retenu)** | **0,75** |
 
 *Tableau 2 — Comparaison des modèles (`results/classifier/report.md`).*
 
-**Analyse.** Le réseau de neurones (`src/classifier/neural.py`, une couche cachée, rétropropagation et Adam écrits à la main) égale les embeddings, mais il ne classe qu'un document d'exemple sur 4 et reste très confiant hors de ses classes : à égalité, le modèle le plus simple est retenu. Le score « F1 = 1,0 » annoncé au départ provenait d'une validation croisée à 2 plis sur 7 documents et n'était pas significatif ; la mesure correcte du même modèle donne 0,72. Le seul document mal classé est un carrousel technique très court prédit « académique ». Sur des documents hors des trois classes (CV, facture, contrat), le modèle répond désormais « non classé » au lieu de se tromper avec assurance. En revanche, 2 des 3 documents d'exemple appartenant aux classes connues sont aussi « non classés » : avec 7 documents, toutes les confiances restent faibles (0,34 à 0,40 sur ces exemples, seuil 0,38). **[À compléter avec les résultats après ajout des documents publics (tâche `data/classifier-dataset`)]**
+**Analyse.** Jeu de test séparé : 8 documents sur 8 bien classés. Corpus d'exemple indépendant : 3 sur 4 (le manuel technique à 74 %, le cours à 57 %, le rapport trimestriel à 89 %) ; la politique de télétravail est prédite « juridique » au lieu d'« administratif ». Dans la première version, presque tous les imports étaient « non classés » : le classifieur ne connaissait que 3 types appris sur 7 documents, et la régularisation par défaut de la régression logistique (C = 1) donnait des probabilités presque uniformes (médiane 0,22 pour 5 types), sous le seuil. Avec C = 100, choisi en validation croisée sans toucher au jeu de test, elles redeviennent informatives (0,71 quand la prédiction est juste, 0,47 quand elle est fausse). Les erreurs restantes portent sur des types voisins : guide RGPD lu comme administratif, guide fiscal de création d'entreprise lu comme administratif, carrousels techniques lus comme académiques. Le réseau de neurones (`src/classifier/neural.py`, une couche cachée, rétropropagation et Adam écrits à la main) est le modèle que nous avons implémenté et entraîné de zéro ; il égale les modèles TF-IDF mais reste derrière les embeddings. Le score « F1 = 1,0 » de la première version venait d'une validation à 2 plis sur 7 documents et n'était pas significatif. À l'import, la page « Mes documents » affiche le type prédit, la confiance et le score de chaque type.
 
 ### 3.3 Qualité logicielle
 
-82 tests automatisés (unitaires, intégration sur une vraie base ChromaDB avec embeddings simulés, interface avec Streamlit AppTest), couverture mesurée de 66 %, typage vérifié par mypy, lint par ruff. L'image Docker (1,2 Go) a été construite et testée : application saine, import d'un PDF et réponse correcte via Ollama.
+83 tests automatisés (unitaires, intégration sur une vraie base ChromaDB avec embeddings simulés, interface avec Streamlit AppTest), couverture mesurée de 66 %, typage vérifié par mypy, lint par ruff. L'image Docker (1,2 Go) a été construite et testée : application saine, import d'un PDF et réponse correcte via Ollama.
 
 ---
 
@@ -109,7 +111,7 @@ Retrouver une information précise dans plusieurs PDF (cours, rapports, manuels,
 
 **Limites.**
 
-1. **Données du classifieur** : 7 documents et 3 classes effectives ; scores à forte variance, pas de jeu de test séparé.
+1. **Données du classifieur** : 38 documents (6 à 8 par type) et un jeu de test de 8 documents seulement ; deux types homogènes (notes de conjoncture Insee, formulaires fiscaux américains), donc des scores probablement optimistes.
 2. **Corpus d'évaluation** : fictif et court (4 documents) ; il valide le fonctionnement, pas la performance sur de longs documents professionnels.
 3. **Citations** : 64–76 % selon l'exécution ; le modèle 3B ne suit pas toujours le format.
 4. **Notation heuristique** : la vérification des faits et la détection des refus reposent sur des mots-clés ; toutes les réponses sont conservées pour relecture.

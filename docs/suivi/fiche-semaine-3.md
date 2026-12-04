@@ -17,7 +17,7 @@
 | --- | --- | --- |
 | Lancement en une commande sur une machine vierge | Image construite et testée : conteneur sain, import d'un PDF et réponse correcte | `Dockerfile`, `compose.yaml` ; `docker compose up --build` |
 | Intégration continue | Configurée : lint, typage, tests, construction de l'image, test de santé ; s'exécute à l'ouverture des pull requests | `.github/workflows/ci.yml` |
-| Tests et qualité | 82 tests réussis, couverture 66 %, mypy et ruff sans erreur | `tests/`, `pyproject.toml` |
+| Tests et qualité | 83 tests réussis, couverture 66 %, mypy et ruff sans erreur | `tests/`, `pyproject.toml` |
 | Évaluation chiffrée | Banc sur 30 questions, 5 ablations, test d'injection de prompt | `evaluation/`, `results/eval/` |
 | Compte rendu | Rédigé (19 pages) | `docs/rapport/DocuMind_AI_Rapport.pdf` |
 | Préparation de la soutenance | Plan, script de démonstration, questions probables ; 13 diapositives | `docs/soutenance.md`, `docs/soutenance/DocuMind_AI_Soutenance.pptx` |
@@ -32,7 +32,7 @@
 | Abstentions correctes | 100 % | 100 % |
 | Questions croisant deux documents | 33 % | 67–100 % |
 | Latence médiane | 4,5 s | 5,3–6,0 s |
-| Classifieur (macro-F1, sans fuite) | 0,72 | 0,84 (6 modèles comparés, dont un réseau de neurones entraîné de zéro) |
+| Classifieur (macro-F1, sans fuite) | 0,72 | 0,75 sur 5 types et 38 documents (6 modèles comparés, dont un réseau de neurones entraîné de zéro) ; jeu de test séparé 8/8 |
 | Test d'injection de prompt | — | 2/4 avec le prompt seul, 4/4 avec le filtre |
 
 Principales modifications : 5 passages au lieu de 3 (au plus 3 par document), citations numérotées converties en fichier et page, seuil de pertinence, filtre anti-injection, validation des fichiers, journal d'audit, classifieur évalué par document avec un seuil « non classé », interface réduite à deux pages.
@@ -42,7 +42,7 @@ Principales modifications : 5 passages au lieu de 3 (au plus 3 par document), ci
 | Écart ou blocage | Cause | Action |
 | --- | --- | --- |
 | API FastAPI non réalisée | Priorité donnée à l'évaluation, Docker et CI | Écart justifié dans le compte rendu |
-| Classifieur entraîné sur 7 documents seulement | Jeu de données non étendu | Tâche attribuée : 15 à 25 documents publics par classe |
+| Classifieur entraîné sur 7 documents, imports presque tous « non classés » | 3 types seulement ; probabilités presque uniformes (régularisation trop forte) | 31 documents publics ajoutés (5 types, source et licence notées), C = 100 ; le type et la confiance s'affichent à l'import |
 | Résultats variables d'une exécution à l'autre | Modèle de 3 milliards de paramètres | Résultats présentés en fourchettes sur trois exécutions |
 | Travail livré sur des branches, non encore fusionné | Pull requests à ouvrir et relire | Ouverture des pull requests et relecture croisée avant fusion dans `main` |
 
