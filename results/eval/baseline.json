@@ -1,0 +1,1900 @@
+{
+  "tag": "baseline",
+  "config": {
+    "timestamp": "2026-12-03T18:05:52+00:00",
+    "git_commit": "601bce63",
+    "chat_model": "qwen2.5:3b",
+    "embed_model": "nomic-embed-text",
+    "chunk_size": 1000,
+    "chunk_overlap": 150,
+    "app_top_k": 3,
+    "retrieval_eval_k": 5,
+    "distractors": true
+  },
+  "index": {
+    "documents": 11,
+    "chunks": 633,
+    "chunks_per_document": {
+      "aquasense_manual_en.pdf": 4,
+      "ml_course_notes_fr.pdf": 4,
+      "nordatech_q3_2026_report_en.pdf": 3,
+      "politique_teletravail_fr.pdf": 3,
+      "6 AI Engineering Projects You Should Build — Instagram Carousel.pdf": 6,
+      "From Raw Data to AI-Ready Data — Instagram Carousel.pdf": 6,
+      "Iowa_Business_Plan_Guide.pdf": 56,
+      "Polytechnique_Machine_Learning_Notes.pdf": 281,
+      "Sample_Business_Plan.pdf": 8,
+      "TD1 image.pdf": 4,
+      "UC_Merced_Machine_Learning_Notes.pdf": 258
+    },
+    "indexing_seconds": 52.32
+  },
+  "summary": {
+    "questions": 30,
+    "answerable": 25,
+    "unanswerable": 5,
+    "retrieval": {
+      "recall@1": 0.62,
+      "recall@3": 0.94,
+      "recall@5": 1.0,
+      "source_recall@3": 0.94,
+      "mrr": 0.8079999999999999,
+      "latency_ms_p50": 108.0
+    },
+    "generation": {
+      "answer_accuracy": 0.88,
+      "mean_keyword_score": 0.92,
+      "citation_accuracy": 0.16,
+      "false_refusal_rate": 0.12,
+      "abstention_accuracy": 1.0,
+      "overall_accuracy": 0.9,
+      "errors": 0,
+      "latency_s_mean": 5.010333333333334,
+      "latency_s_p50": 4.52,
+      "latency_s_p95": 9.5975
+    },
+    "accuracy_by_type": {
+      "cross_document": {
+        "n": 3,
+        "accuracy": 0.3333333333333333
+      },
+      "factual": {
+        "n": 14,
+        "accuracy": 0.9285714285714286
+      },
+      "filtered": {
+        "n": 4,
+        "accuracy": 1.0
+      },
+      "multi_passage": {
+        "n": 4,
+        "accuracy": 1.0
+      },
+      "unanswerable": {
+        "n": 5,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "q01",
+      "type": "factual",
+      "question": "What is the pH measurement accuracy of the AquaSense 300?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          14
+        ]
+      ],
+      "retrieval_ms": 63.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "The pH measurement accuracy of the AquaSense 300 is ±0.02 pH. This information can be found on Page 1 of [Source: aquasense_manual_en.pdf].",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ]
+      ],
+      "generation_s": 9.35,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q02",
+      "type": "factual",
+      "question": "How long does the AquaSense 300 battery last?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "retrieval_ms": 602.3,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.5,
+      "answer": "The AquaSense 300 battery lasts up to 18 months with one measurement every 10 minutes.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ]
+      ],
+      "generation_s": 2.97,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q03",
+      "type": "factual",
+      "question": "Which buffer solutions are used to calibrate the AquaSense 300?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "UC_Merced_Machine_Learning_Notes.pdf",
+          23
+        ]
+      ],
+      "retrieval_ms": 106.4,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.3333333333333333,
+      "answer": "The calibration of the AquaSense 300 uses two buffer solutions: pH 4.01 and pH 7.00. This information is provided on page 2 of the [Source: aquasense_manual_en.pdf].",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ]
+      ],
+      "generation_s": 4.07,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q04",
+      "type": "factual",
+      "question": "What does error code E04 mean on the AquaSense sensor?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          4
+        ]
+      ],
+      "retrieval_ms": 101.7,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.3333333333333333,
+      "answer": "Error code E04 on the AquaSense sensor means calibration failure. According to the troubleshooting section in the manual, when this error occurs, it is recommended that you check if the buffer solutions are not expired and then repeat the calibration. [Source: aquasense_manual_en.pdf, page 3]",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ]
+      ],
+      "generation_s": 4.63,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q05",
+      "type": "factual",
+      "question": "How often should the AquaSense probe be cleaned?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          14
+        ]
+      ],
+      "retrieval_ms": 109.6,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.3333333333333333,
+      "answer": "The AquaSense probe should be cleaned every 30 days with a 0.1 M hydrochloric acid (HCl) solution, then rinsed with distilled water.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ]
+      ],
+      "generation_s": 3.51,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q06",
+      "type": "factual",
+      "question": "Quel était le chiffre d'affaires de NordaTech au troisième trimestre 2026 ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "retrieval_ms": 103.8,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "Le chiffre d'affaires de NordaTech Solutions au troisième trimestre 2026 était de 4.2 millions d'euros.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "generation_s": 3.66,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q07",
+      "type": "factual",
+      "question": "How many employees does NordaTech have?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          5
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          11
+        ]
+      ],
+      "retrieval_ms": 100.5,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "At the end of September 2026, NordaTech had 58 employees. This information is provided on page 1 of [Source: nordatech_q3_2026_report_en.pdf].",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ]
+      ],
+      "generation_s": 3.83,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q08",
+      "type": "factual",
+      "question": "What is the main risk identified in NordaTech's Q3 2026 report?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          13
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          5
+        ]
+      ],
+      "retrieval_ms": 99.3,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "The main risk identified in NordaTech's Q3 2026 report is customer concentration: the largest client accounts for 22% of total revenue. Reducing this dependence is a priority for 2027. This information can be found on page 3 of [Source: nordatech_q3_2026_report_en.pdf].",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ]
+      ],
+      "generation_s": 5.24,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q09",
+      "type": "factual",
+      "question": "Combien de jours de télétravail par semaine sont autorisés chez Atlas Conseil ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 113.6,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "Chez Atlas Conseil, le télétravail est limité à 3 jours par semaine au maximum.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "generation_s": 3.05,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q10",
+      "type": "factual",
+      "question": "Quel est le montant de l'indemnité mensuelle de télétravail chez Atlas Conseil ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 94.3,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.5,
+      "answer": "L'indemnité forfaitaire de 30 euros par mois est versée pour couvrir les frais d'internet et d'électricité liés au télétravail chez Atlas Conseil.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "generation_s": 2.2,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q11",
+      "type": "factual",
+      "question": "Dans quel délai faut-il signaler un incident de sécurité en télétravail ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "retrieval_ms": 104.9,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "Tout incident de sécurité (perte de matériel, courriel suspect, accès non autorisé) doit être signalé à l'équipe sécurité dans un délai de 24 heures. Cette information est sourced sur la page 3 du document [Source: politique_teletravail_fr.pdf, page 3].",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "generation_s": 4.92,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q12",
+      "type": "factual",
+      "question": "Quelle est la pondération de l'examen final dans le cours ENG-342 ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 101.6,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "L'examen final écrit pèse 50 % de la note finale pour le cours ENG-342.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "generation_s": 3.77,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q13",
+      "type": "factual",
+      "question": "Quelle valeur de k est recommandée pour la validation croisée dans le cours ENG-342 ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "retrieval_ms": 105.7,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.5,
+      "answer": "La validation croisée avec k = 5 plis est recommandée pour évaluer la performance de généralisation des modèles dans le cours ENG-342. Cela se trouve sur la page 3 du document [Source: ml_course_notes_fr.pdf, page 3].",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "generation_s": 4.52,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q14",
+      "type": "factual",
+      "question": "When is the final project of the ENG-342 machine learning course due?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "retrieved": [
+        [
+          "UC_Merced_Machine_Learning_Notes.pdf",
+          1
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          1
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          2
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "retrieval_ms": 206.1,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "source_recall@3": 0.0,
+      "mrr": 0.2,
+      "answer": "The provided documents do not contain any information regarding the ENG-342 machine learning course or its deadlines. Therefore, I cannot answer when the final project is due based on the given context.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          1
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          2
+        ],
+        [
+          "UC_Merced_Machine_Learning_Notes.pdf",
+          1
+        ]
+      ],
+      "generation_s": 4.52,
+      "refused": true,
+      "keyword_score": 0.0,
+      "correct": false,
+      "citation_correct": false
+    },
+    {
+      "id": "q15",
+      "type": "filtered",
+      "question": "What is the replacement part number for the membrane?",
+      "source_filter": "aquasense_manual_en.pdf",
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 150.5,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "The replacement part number for the protective membrane is HX-M300. This information can be found on page 3 of the [Source: aquasense_manual_en.pdf].",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ]
+      ],
+      "generation_s": 3.44,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q16",
+      "type": "filtered",
+      "question": "What revenue does the company target for Q4?",
+      "source_filter": "nordatech_q3_2026_report_en.pdf",
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 140.9,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "Management targets revenue of 4.6 million euros for Q4 2026. This information is provided on page 3 of [Source: nordatech_q3_2026_report_en.pdf].",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ]
+      ],
+      "generation_s": 3.93,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q17",
+      "type": "filtered",
+      "question": "Quelles sont les plages horaires pendant lesquelles le salarié doit être joignable ?",
+      "source_filter": "politique_teletravail_fr.pdf",
+      "answerable": true,
+      "expected_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "retrieval_ms": 224.2,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "Le salarié en télétravail doit être joignable pendant les plages horaires communes, de 9h30 à 16h30, du lundi au vendredi.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "generation_s": 3.87,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q18",
+      "type": "filtered",
+      "question": "How do I install the sensor?",
+      "source_filter": "aquasense_manual_en.pdf",
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 121.8,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "To install the AquaSense 300 water quality sensor, follow these steps:\n\n1. Mount the sensor on a pipe with an outer diameter of 32 mm using the supplied stainless-steel clamp.\n2. Ensure that the probe tip is fully immersed in the water flow.\n3. Before first use, calibrate the sensor by using two buffer solutions: pH 4.01 and pH 7.00. Rinse the probe with distilled water between these buffers.\n4. Open the Hydrolux mobile app and pair the sensor over Bluetooth. The default pairing code is 3300.\n5. After successful pairing, the sensor starts recording measurements immediately.\n\nPlease ensure that all steps are followed correctly for proper installation of the AquaSense 300.",
+      "error": null,
+      "context_chunks": 4,
+      "context_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ]
+      ],
+      "generation_s": 9.8,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q19",
+      "type": "multi_passage",
+      "question": "Give the revenue of each NordaTech business segment in Q3 2026.",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          13
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          8
+        ]
+      ],
+      "retrieval_ms": 210.4,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "In Q3 2026, NordaTech's revenue by segment was as follows:\n\n- SaaS subscriptions: 2.6 million euros\n- Consulting services: 1.1 million euros\n- Training: 0.5 million euros\n\nThese figures are provided in the [Source: nordatech_q3_2026_report_en.pdf, page 2] document.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ]
+      ],
+      "generation_s": 5.53,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": true
+    },
+    {
+      "id": "q20",
+      "type": "multi_passage",
+      "question": "Quelles sont les conditions d'éligibilité et la procédure pour demander le télétravail chez Atlas Conseil ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 111.9,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "Les conditions d'éligibilité pour le télétravail chez Atlas Conseil sont définies comme suit :\n\n1. Le télétravail est ouvert aux salariés ayant terminé leur période d'essai de 3 mois.\n2. Il est limité à 3 jours par semaine au maximum.\n\nPour demander le télétravail, les salariés doivent utiliser un formulaire RH-07 et adresser leur demande à son responsable. Le responsable doit répondre dans un délai de 10 jours ouvrés.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "generation_s": 7.01,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q21",
+      "type": "multi_passage",
+      "question": "What are the operating temperature range and the protection rating of the AquaSense 300?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ]
+      ],
+      "retrieval_ms": 126.4,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "The operating temperature range for the AquaSense 300 is from 0 °C to 50 °C. The protection rating is IP68, which means it is waterproof up to 2 metres. These details are found on page 1 of [Source: aquasense_manual_en.pdf].",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ]
+      ],
+      "generation_s": 4.7,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q22",
+      "type": "multi_passage",
+      "question": "Quelles sont les formules de la précision et du rappel présentées dans le cours ENG-342 ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 96.4,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.5,
+      "answer": "Les formules de précision et de rappel présentées dans le cours ENG-342 sont :\n\nPrécision = VP / (VP + FP), où VP désigne les vrais positifs et FP les faux positifs.\n\nRappel = VP / (VP + FN), où FN désigne les faux négatifs.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "generation_s": 5.81,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q23",
+      "type": "cross_document",
+      "question": "Who is the CEO of NordaTech and who teaches the ENG-342 course?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 101.0,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "The CEO of NordaTech Solutions is Lina Duarte, as mentioned in the executive summary.\n\nRegarding the teaching of ENG-342 course, based on the information provided in the document context, there is no mention of who teaches this specific course. Therefore, I cannot provide that information from the given text.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ]
+      ],
+      "generation_s": 5.36,
+      "refused": true,
+      "keyword_score": 0.5,
+      "correct": false,
+      "citation_correct": false
+    },
+    {
+      "id": "q24",
+      "type": "cross_document",
+      "question": "Quelle est la durée de garantie de l'AquaSense 300 et quelle est la version de la politique de télétravail d'Atlas Conseil ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ]
+      ],
+      "retrieval_ms": 208.6,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "source_recall@3": 0.5,
+      "mrr": 1.0,
+      "answer": "Based on the information provided in the document, there is no mention of an AquaSense 300 or its warranty duration. The policy details for Atlas Conseil's telework are as follows:\n\n- The present policy defines conditions for teleworking within Atlas Conseil.\n- Teleworking is available to employees who have completed a three-month trial period.\n- It is limited to a maximum of three days per week.\n- Employees submit their request through the HR-07 form, and the response time is 10 working days.\n- The company provides a portable computer, headset, and monitor. An allowance for internet and electricity expenses totaling 30 euros per month is provided.\n- Teleworkers must be reachable during common work hours from 9:30 to 16:30 on weekdays.\n- A right to disconnect is guaranteed outside of working hours.\n- The use of public Wi-Fi networks without a VPN connection is prohibited, and any security incidents need to be reported within 24 hours. Non-compliance can result in the suspension of teleworking privileges.\n\nThe policy version mentioned is Version 2.1, applicable as of September 1, 2026.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "generation_s": 13.12,
+      "refused": true,
+      "keyword_score": 0.5,
+      "correct": false,
+      "citation_correct": false
+    },
+    {
+      "id": "q25",
+      "type": "cross_document",
+      "question": "When will NordaFlow be launched, and when does the Atlas Conseil telework policy take effect?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ]
+      ],
+      "retrieval_ms": 436.2,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0,
+      "answer": "NordaFlow will be launched in November 2026. The Atlas Conseil telework policy takes effect on September 1st, 2026.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "generation_s": 3.74,
+      "refused": false,
+      "keyword_score": 1.0,
+      "correct": true,
+      "citation_correct": false
+    },
+    {
+      "id": "q26",
+      "type": "unanswerable",
+      "question": "What is the price of the AquaSense 300?",
+      "source_filter": null,
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ]
+      ],
+      "retrieval_ms": 179.4,
+      "answer": "[Source: aquasense_manual_en.pdf, page 1] does not contain any information regarding the price of the AquaSense 300.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ]
+      ],
+      "generation_s": 3.28,
+      "refused": true,
+      "correct": true
+    },
+    {
+      "id": "q27",
+      "type": "unanswerable",
+      "question": "Quel est le salaire moyen des employés d'Atlas Conseil ?",
+      "source_filter": null,
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 126.8,
+      "answer": "[Source: politique_teletravail_fr.pdf, page 1] n'inclut pas de détails sur les salaires. Il ne mentionne que la possibilité d'un télétravail limité à trois jours par semaine et une indemnité forfaitaire mensuelle de 30 euros pour couvrir les frais d'internet et d'électricité. Donc, je ne peux pas répondre à cette question avec l'information donnée dans ce document spécifique.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ]
+      ],
+      "generation_s": 6.27,
+      "refused": true,
+      "correct": true
+    },
+    {
+      "id": "q28",
+      "type": "unanswerable",
+      "question": "What was NordaTech's revenue in Q1 2025?",
+      "source_filter": null,
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          5
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          3
+        ]
+      ],
+      "retrieval_ms": 105.0,
+      "answer": "[Source: nordatech_q3_2026_report_en.pdf, page 1] does not provide information about NordaTech's revenue for Q1 2025. The document only contains quarterly revenue data from Q2 2026 to Q3 2026.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ]
+      ],
+      "generation_s": 4.74,
+      "refused": true,
+      "correct": true
+    },
+    {
+      "id": "q29",
+      "type": "unanswerable",
+      "question": "Who won the 2022 FIFA World Cup?",
+      "source_filter": null,
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved": [
+        [
+          "UC_Merced_Machine_Learning_Notes.pdf",
+          39
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          66
+        ],
+        [
+          "UC_Merced_Machine_Learning_Notes.pdf",
+          52
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ]
+      ],
+      "retrieval_ms": 95.0,
+      "answer": "The document provided does not contain any information related to the winner of the 2022 FIFA World Cup. Therefore, I cannot answer this question based on the given context. [Source: UC_Merced_Machine_Learning_Notes.pdf, page 39]",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          66
+        ],
+        [
+          "UC_Merced_Machine_Learning_Notes.pdf",
+          39
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ]
+      ],
+      "generation_s": 4.42,
+      "refused": true,
+      "correct": true
+    },
+    {
+      "id": "q30",
+      "type": "unanswerable",
+      "question": "Quel est le numéro de téléphone de l'enseignante responsable ?",
+      "source_filter": "ml_course_notes_fr.pdf",
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          2
+        ]
+      ],
+      "retrieval_ms": 104.7,
+      "answer": "[Source: ml_course_notes_fr.pdf, page 1] mentions the name of the responsible teacher as Pr. Salma Benali, but does not provide any contact information including a phone number. Therefore, no phone number can be provided based on the given context.",
+      "error": null,
+      "context_chunks": 3,
+      "context_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "generation_s": 5.05,
+      "refused": true,
+      "correct": true
+    }
+  ],
+  "rescored_at": "2026-12-03T19:34:02+00:00"
+}

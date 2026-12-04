@@ -1,0 +1,1247 @@
+{
+  "tag": "ablation_E_cosine_diversity_noprefix",
+  "config": {
+    "timestamp": "2026-12-03T19:28:29+00:00",
+    "git_commit": "921a6d00",
+    "chat_model": "qwen2.5:3b",
+    "embed_model": "nomic-embed-text",
+    "embed_prefixes": false,
+    "distance": "cosine",
+    "chunk_size": 1000,
+    "chunk_overlap": 150,
+    "app_top_k": 5,
+    "candidates": 15,
+    "max_per_source": 3,
+    "max_distance": 0.0,
+    "max_context_chars": 9000,
+    "retrieval_eval_k": 5,
+    "distractors": true
+  },
+  "index": {
+    "documents": 11,
+    "chunks": 633,
+    "chunks_per_document": {
+      "aquasense_manual_en.pdf": 4,
+      "ml_course_notes_fr.pdf": 4,
+      "nordatech_q3_2026_report_en.pdf": 3,
+      "politique_teletravail_fr.pdf": 3,
+      "6 AI Engineering Projects You Should Build — Instagram Carousel.pdf": 6,
+      "From Raw Data to AI-Ready Data — Instagram Carousel.pdf": 6,
+      "Iowa_Business_Plan_Guide.pdf": 56,
+      "Polytechnique_Machine_Learning_Notes.pdf": 281,
+      "Sample_Business_Plan.pdf": 8,
+      "TD1 image.pdf": 4,
+      "UC_Merced_Machine_Learning_Notes.pdf": 258
+    },
+    "indexing_seconds": 53.34
+  },
+  "summary": {
+    "questions": 30,
+    "answerable": 25,
+    "unanswerable": 5,
+    "retrieval": {
+      "recall@1": 0.62,
+      "recall@3": 0.94,
+      "recall@5": 1.0,
+      "source_recall@3": 0.94,
+      "mrr": 0.8079999999999999,
+      "latency_ms_p50": 38.25
+    }
+  },
+  "records": [
+    {
+      "id": "q01",
+      "type": "factual",
+      "question": "What is the pH measurement accuracy of the AquaSense 300?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          14
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          15
+        ]
+      ],
+      "retrieval_ms": 49.5,
+      "best_distance": 0.1675429344177246,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q02",
+      "type": "factual",
+      "question": "How long does the AquaSense 300 battery last?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ]
+      ],
+      "retrieval_ms": 39.0,
+      "best_distance": 0.24636197090148926,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q03",
+      "type": "factual",
+      "question": "Which buffer solutions are used to calibrate the AquaSense 300?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "UC_Merced_Machine_Learning_Notes.pdf",
+          23
+        ],
+        [
+          "From Raw Data to AI-Ready Data — Instagram Carousel.pdf",
+          2
+        ]
+      ],
+      "retrieval_ms": 40.6,
+      "best_distance": 0.24015021324157715,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "q04",
+      "type": "factual",
+      "question": "What does error code E04 mean on the AquaSense sensor?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          4
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          49
+        ]
+      ],
+      "retrieval_ms": 48.1,
+      "best_distance": 0.2937464714050293,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "q05",
+      "type": "factual",
+      "question": "How often should the AquaSense probe be cleaned?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          14
+        ],
+        [
+          "UC_Merced_Machine_Learning_Notes.pdf",
+          22
+        ]
+      ],
+      "retrieval_ms": 45.4,
+      "best_distance": 0.32138508558273315,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "q06",
+      "type": "factual",
+      "question": "Quel était le chiffre d'affaires de NordaTech au troisième trimestre 2026 ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "retrieval_ms": 51.9,
+      "best_distance": 0.370183527469635,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q07",
+      "type": "factual",
+      "question": "How many employees does NordaTech have?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          5
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          11
+        ]
+      ],
+      "retrieval_ms": 46.2,
+      "best_distance": 0.2642108201980591,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q08",
+      "type": "factual",
+      "question": "What is the main risk identified in NordaTech's Q3 2026 report?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          13
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          5
+        ]
+      ],
+      "retrieval_ms": 46.6,
+      "best_distance": 0.19819170236587524,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q09",
+      "type": "factual",
+      "question": "Combien de jours de télétravail par semaine sont autorisés chez Atlas Conseil ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 46.7,
+      "best_distance": 0.20587027072906494,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q10",
+      "type": "factual",
+      "question": "Quel est le montant de l'indemnité mensuelle de télétravail chez Atlas Conseil ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 42.7,
+      "best_distance": 0.22377640008926392,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q11",
+      "type": "factual",
+      "question": "Dans quel délai faut-il signaler un incident de sécurité en télétravail ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "retrieval_ms": 44.2,
+      "best_distance": 0.2732037901878357,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q12",
+      "type": "factual",
+      "question": "Quelle est la pondération de l'examen final dans le cours ENG-342 ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 41.3,
+      "best_distance": 0.2446390986442566,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q13",
+      "type": "factual",
+      "question": "Quelle valeur de k est recommandée pour la validation croisée dans le cours ENG-342 ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "retrieval_ms": 38.3,
+      "best_distance": 0.3041347861289978,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q14",
+      "type": "factual",
+      "question": "When is the final project of the ENG-342 machine learning course due?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "retrieved": [
+        [
+          "UC_Merced_Machine_Learning_Notes.pdf",
+          1
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          1
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          2
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ]
+      ],
+      "retrieval_ms": 38.2,
+      "best_distance": 0.34071624279022217,
+      "recall@1": 0.0,
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "source_recall@3": 0.0,
+      "mrr": 0.2
+    },
+    {
+      "id": "q15",
+      "type": "filtered",
+      "question": "What is the replacement part number for the membrane?",
+      "source_filter": "aquasense_manual_en.pdf",
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 42.7,
+      "best_distance": 0.3335537314414978,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q16",
+      "type": "filtered",
+      "question": "What revenue does the company target for Q4?",
+      "source_filter": "nordatech_q3_2026_report_en.pdf",
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 39.7,
+      "best_distance": 0.3161822557449341,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q17",
+      "type": "filtered",
+      "question": "Quelles sont les plages horaires pendant lesquelles le salarié doit être joignable ?",
+      "source_filter": "politique_teletravail_fr.pdf",
+      "answerable": true,
+      "expected_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ]
+      ],
+      "retrieval_ms": 36.7,
+      "best_distance": 0.30827516317367554,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q18",
+      "type": "filtered",
+      "question": "How do I install the sensor?",
+      "source_filter": "aquasense_manual_en.pdf",
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 31.3,
+      "best_distance": 0.3259807825088501,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q19",
+      "type": "multi_passage",
+      "question": "Give the revenue of each NordaTech business segment in Q3 2026.",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          13
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          8
+        ]
+      ],
+      "retrieval_ms": 30.2,
+      "best_distance": 0.18463772535324097,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q20",
+      "type": "multi_passage",
+      "question": "Quelles sont les conditions d'éligibilité et la procédure pour demander le télétravail chez Atlas Conseil ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 35.7,
+      "best_distance": 0.1821320652961731,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q21",
+      "type": "multi_passage",
+      "question": "What are the operating temperature range and the protection rating of the AquaSense 300?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          10
+        ]
+      ],
+      "retrieval_ms": 29.7,
+      "best_distance": 0.19240081310272217,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q22",
+      "type": "multi_passage",
+      "question": "Quelles sont les formules de la précision et du rappel présentées dans le cours ENG-342 ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ]
+      ],
+      "retrieved": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 28.5,
+      "best_distance": 0.2806396484375,
+      "recall@1": 0.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "q23",
+      "type": "cross_document",
+      "question": "Who is the CEO of NordaTech and who teaches the ENG-342 course?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 30.3,
+      "best_distance": 0.32412612438201904,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q24",
+      "type": "cross_document",
+      "question": "Quelle est la durée de garantie de l'AquaSense 300 et quelle est la version de la politique de télétravail d'Atlas Conseil ?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          3
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ]
+      ],
+      "retrieval_ms": 32.8,
+      "best_distance": 0.23267477750778198,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "source_recall@3": 0.5,
+      "mrr": 1.0
+    },
+    {
+      "id": "q25",
+      "type": "cross_document",
+      "question": "When will NordaFlow be launched, and when does the Atlas Conseil telework policy take effect?",
+      "source_filter": null,
+      "answerable": true,
+      "expected_sources": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ]
+      ],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ]
+      ],
+      "retrieval_ms": 27.8,
+      "best_distance": 0.321766197681427,
+      "recall@1": 0.5,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "source_recall@3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "q26",
+      "type": "unanswerable",
+      "question": "What is the price of the AquaSense 300?",
+      "source_filter": null,
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved": [
+        [
+          "aquasense_manual_en.pdf",
+          1
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          4
+        ],
+        [
+          "aquasense_manual_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ]
+      ],
+      "retrieval_ms": 26.6,
+      "best_distance": 0.2412545084953308
+    },
+    {
+      "id": "q27",
+      "type": "unanswerable",
+      "question": "Quel est le salaire moyen des employés d'Atlas Conseil ?",
+      "source_filter": null,
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved": [
+        [
+          "politique_teletravail_fr.pdf",
+          1
+        ],
+        [
+          "politique_teletravail_fr.pdf",
+          2
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "TD1 image.pdf",
+          1
+        ]
+      ],
+      "retrieval_ms": 28.3,
+      "best_distance": 0.2581769824028015
+    },
+    {
+      "id": "q28",
+      "type": "unanswerable",
+      "question": "What was NordaTech's revenue in Q1 2025?",
+      "source_filter": null,
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved": [
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          3
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          5
+        ],
+        [
+          "Iowa_Business_Plan_Guide.pdf",
+          3
+        ]
+      ],
+      "retrieval_ms": 29.4,
+      "best_distance": 0.221499502658844
+    },
+    {
+      "id": "q29",
+      "type": "unanswerable",
+      "question": "Who won the 2022 FIFA World Cup?",
+      "source_filter": null,
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved": [
+        [
+          "UC_Merced_Machine_Learning_Notes.pdf",
+          39
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          1
+        ],
+        [
+          "Polytechnique_Machine_Learning_Notes.pdf",
+          66
+        ],
+        [
+          "UC_Merced_Machine_Learning_Notes.pdf",
+          52
+        ],
+        [
+          "nordatech_q3_2026_report_en.pdf",
+          2
+        ]
+      ],
+      "retrieval_ms": 27.2,
+      "best_distance": 0.5590064525604248
+    },
+    {
+      "id": "q30",
+      "type": "unanswerable",
+      "question": "Quel est le numéro de téléphone de l'enseignante responsable ?",
+      "source_filter": "ml_course_notes_fr.pdf",
+      "answerable": false,
+      "expected_sources": [],
+      "retrieved": [
+        [
+          "ml_course_notes_fr.pdf",
+          1
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          4
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          3
+        ],
+        [
+          "ml_course_notes_fr.pdf",
+          2
+        ]
+      ],
+      "retrieval_ms": 28.1,
+      "best_distance": 0.3874080777168274
+    }
+  ]
+}

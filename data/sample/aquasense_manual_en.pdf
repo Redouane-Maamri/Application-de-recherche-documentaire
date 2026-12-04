@@ -1,0 +1,111 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R] /Count 4 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title <FEFF004100710075006100530065006E00730065002000330030003000202014002000550073006500720020004D0061006E00750061006C> /Producer (DocuMind AI sample corpus builder) >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 1049 >>
+stream
+BT /F2 16 Tf 60 760 Td (AquaSense 300 — User Manual) Tj ET
+BT /F2 13 Tf 60 742 Td (Water quality sensor by Hydrolux Instruments \(fictional product created) Tj ET
+BT /F2 13 Tf 60 724 Td (for DocuMind AI evaluation\)) Tj ET
+BT /F2 13 Tf 60 700 Td (1. Product overview) Tj ET
+BT /F1 11 Tf 60 679 Td (The AquaSense 300 is a compact sensor that continuously measures pH, water temperature) Tj ET
+BT /F1 11 Tf 60 664 Td (and turbidity in pipes and tanks.) Tj ET
+BT /F2 13 Tf 60 640 Td (Technical specifications) Tj ET
+BT /F1 11 Tf 60 619 Td (• pH measurement range: 0 to 14, accuracy ±0.02 pH.) Tj ET
+BT /F1 11 Tf 60 604 Td (• Temperature measurement accuracy: ±0.1 °C.) Tj ET
+BT /F1 11 Tf 60 589 Td (• Operating temperature: 0 °C to 50 °C.) Tj ET
+BT /F1 11 Tf 60 574 Td (• Battery life: up to 18 months with one measurement every 10 minutes.) Tj ET
+BT /F1 11 Tf 60 559 Td (• Protection rating: IP68 \(waterproof up to 2 metres\).) Tj ET
+BT /F1 11 Tf 60 544 Td (• Wireless connection: Bluetooth Low Energy 5.0.) Tj ET
+BT /F1 9 Tf 282 30 Td (Page 1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 822 >>
+stream
+BT /F2 13 Tf 60 764 Td (2. Installation) Tj ET
+BT /F1 11 Tf 60 743 Td (1. Mount the sensor on a pipe with an outer diameter of 32 mm, using the supplied) Tj ET
+BT /F1 11 Tf 60 728 Td (stainless-steel clamp.) Tj ET
+BT /F1 11 Tf 60 713 Td (2. Make sure the probe tip is fully immersed in the water flow.) Tj ET
+BT /F1 11 Tf 60 698 Td (3. Before first use, calibrate the sensor with two buffer solutions: pH 4.01 and pH) Tj ET
+BT /F1 11 Tf 60 683 Td (7.00. Rinse the probe with distilled water between the two buffers.) Tj ET
+BT /F1 11 Tf 60 668 Td (4. Open the Hydrolux mobile app and pair the sensor over Bluetooth. The default pairing) Tj ET
+BT /F1 11 Tf 60 653 Td (code is 3300.) Tj ET
+BT /F1 11 Tf 60 632 Td (The sensor starts recording measurements immediately after pairing.) Tj ET
+BT /F1 9 Tf 282 30 Td (Page 2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 895 >>
+stream
+BT /F2 13 Tf 60 764 Td (3. Maintenance) Tj ET
+BT /F1 11 Tf 60 743 Td (• Clean the probe every 30 days with a 0.1 M hydrochloric acid \(HCl\) solution, then) Tj ET
+BT /F1 11 Tf 60 728 Td (   rinse with distilled water.) Tj ET
+BT /F1 11 Tf 60 713 Td (• Replace the protective membrane every 12 months. Replacement part number: HX-M300.) Tj ET
+BT /F1 11 Tf 60 698 Td (• Recalibrate the sensor after each membrane replacement.) Tj ET
+BT /F2 13 Tf 60 674 Td (Troubleshooting) Tj ET
+BT /F1 11 Tf 60 653 Td (• Error E04: calibration failure. Check that the buffer solutions are not expired and) Tj ET
+BT /F1 11 Tf 60 638 Td (   repeat the calibration.) Tj ET
+BT /F1 11 Tf 60 623 Td (• Error E07: Bluetooth connection lost. Move the phone closer to the sensor.) Tj ET
+BT /F1 11 Tf 60 608 Td (• Red LED blinking: low battery. Replace the battery within 7 days.) Tj ET
+BT /F1 9 Tf 282 30 Td (Page 3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 556 >>
+stream
+BT /F2 13 Tf 60 764 Td (4. Warranty and support) Tj ET
+BT /F1 11 Tf 60 743 Td (The AquaSense 300 is covered by a 2-year limited warranty from the date of purchase. The) Tj ET
+BT /F1 11 Tf 60 728 Td (warranty does not cover damage caused by chemicals other than those recommended in this) Tj ET
+BT /F1 11 Tf 60 713 Td (manual.) Tj ET
+BT /F1 11 Tf 60 692 Td (For technical support, contact support@hydrolux.example. Please include the serial) Tj ET
+BT /F1 11 Tf 60 677 Td (number printed on the back of the sensor.) Tj ET
+BT /F1 9 Tf 282 30 Td (Page 4) Tj ET
+endstream
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000135 00000 n 
+0000000232 00000 n 
+0000000334 00000 n 
+0000000523 00000 n 
+0000000659 00000 n 
+0000001760 00000 n 
+0000001896 00000 n 
+0000002769 00000 n 
+0000002907 00000 n 
+0000003854 00000 n 
+0000003992 00000 n 
+trailer
+<< /Size 14 /Root 1 0 R /Info 5 0 R >>
+startxref
+4600
+%%EOF
