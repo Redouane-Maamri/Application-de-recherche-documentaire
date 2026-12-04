@@ -1,8 +1,39 @@
-filename,category
-6 AI Engineering Projects You Should Build — Instagram Carousel.pdf,technical
-From Raw Data to AI-Ready Data — Instagram Carousel.pdf,technical
-TD1 image.pdf,academic
-Polytechnique_Machine_Learning_Notes.pdf,academic
-UC_Merced_Machine_Learning_Notes.pdf,academic
-Sample_Business_Plan.pdf,business
-Iowa_Business_Plan_Guide.pdf,business
+filename,category,language,source_url,license
+6 AI Engineering Projects You Should Build — Instagram Carousel.pdf,technical,,,
+From Raw Data to AI-Ready Data — Instagram Carousel.pdf,technical,,,
+TD1 image.pdf,academic,,,
+Polytechnique_Machine_Learning_Notes.pdf,academic,,,
+UC_Merced_Machine_Learning_Notes.pdf,academic,,,
+Sample_Business_Plan.pdf,business,,,
+Iowa_Business_Plan_Guide.pdf,business,,,
+plos_ml_education_systems.pdf,academic,en,https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0289260&type=printable,CC BY 4.0
+plos_student_grade_classification.pdf,academic,en,https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0325713&type=printable,CC BY 4.0
+plos_ten_rules_reproducible_research.pdf,academic,en,https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1003285&type=printable,CC BY 4.0
+plos_good_enough_practices_computing.pdf,academic,en,https://journals.plos.org/ploscompbiol/article/file?id=10.1371/journal.pcbi.1005510&type=printable,CC BY 4.0
+plos_best_practices_scientific_computing.pdf,academic,en,https://journals.plos.org/plosbiology/article/file?id=10.1371/journal.pbio.1001745&type=printable,CC BY 4.0
+nist_sp800-63b_authentication.pdf,technical,en,https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63b.pdf,Public domain (US Government work)
+nist_sp800-123_server_security.pdf,technical,en,https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-123.pdf,Public domain (US Government work)
+anssi_fondamentaux_sauvegarde.pdf,technical,fr,https://messervices.cyber.gouv.fr/documents-guides/anssi_fondamentaux_sauvegarde_systemes_dinformation_v1.1.pdf,Licence Ouverte 2.0 (Etalab)
+rfc9110_http_semantics.pdf,technical,en,https://www.rfc-editor.org/rfc/rfc9110.pdf,"IETF Trust (BCP 78), redistribution in full permitted"
+rfc9114_http3.pdf,technical,en,https://www.rfc-editor.org/rfc/rfc9114.pdf,"IETF Trust (BCP 78), redistribution in full permitted"
+rfc8949_cbor.pdf,technical,en,https://www.rfc-editor.org/rfc/rfc8949.pdf,"IETF Trust (BCP 78), redistribution in full permitted"
+irs_p583_starting_a_business.pdf,business,en,https://www.irs.gov/pub/irs-pdf/p583.pdf,Public domain (US Government work)
+insee_note_conjoncture_2026-09.pdf,business,fr,https://www.insee.fr/fr/statistiques/fichier/9050757/ndc-sept-2026.pdf,"Licence Ouverte (Etalab), source: Insee"
+insee_note_conjoncture_2026-03.pdf,business,fr,https://www.insee.fr/fr/statistiques/fichier/8907467/ndc-mars-2026.pdf,"Licence Ouverte (Etalab), source: Insee"
+insee_note_conjoncture_2025-06.pdf,business,fr,https://www.insee.fr/fr/statistiques/fichier/8594943/ndc-juin-2025.pdf,"Licence Ouverte (Etalab), source: Insee"
+irs_form_w9.pdf,administrative,en,https://www.irs.gov/pub/irs-pdf/fw9.pdf,Public domain (US Government work)
+irs_form_w4.pdf,administrative,en,https://www.irs.gov/pub/irs-pdf/fw4.pdf,Public domain (US Government work)
+irs_form_1040.pdf,administrative,en,https://www.irs.gov/pub/irs-pdf/f1040.pdf,Public domain (US Government work)
+irs_instructions_w9.pdf,administrative,en,https://www.irs.gov/pub/irs-pdf/iw9.pdf,Public domain (US Government work)
+uscis_form_i9.pdf,administrative,en,https://www.uscis.gov/sites/default/files/document/forms/i-9.pdf,Public domain (US Government work)
+impots_formulaire_2042.pdf,administrative,fr,https://www.impots.gouv.fr/sites/default/files/formulaires/2042/2026/2042_5477.pdf,"Information publique (CRPA art. L321-1), source: DGFiP"
+impots_notice_2041e.pdf,administrative,fr,https://www.impots.gouv.fr/sites/default/files/formulaires/2041-e/2026/2041-e_5471.pdf,"Information publique (CRPA art. L321-1), source: DGFiP"
+dittp_guide_kit_formulaires.pdf,administrative,fr,https://www.modernisation.gouv.fr/files/2024-03/guide_kit-formulaires.pdf,"Information publique (CRPA art. L321-1), source: DITP"
+scotus_22-451_loper_bright.pdf,legal,en,https://www.supremecourt.gov/opinions/23pdf/22-451_7m58.pdf,Public domain (US Government work)
+scotus_21-476_303_creative.pdf,legal,en,https://www.supremecourt.gov/opinions/22pdf/21-476_c185.pdf,Public domain (US Government work)
+us_constitution_cdoc-110hdoc50.pdf,legal,en,https://www.govinfo.gov/content/pkg/CDOC-110hdoc50/pdf/CDOC-110hdoc50.pdf,Public domain (US Government work)
+us_public_law_108-187_can_spam.pdf,legal,en,https://www.govinfo.gov/content/pkg/PLAW-108publ187/pdf/PLAW-108publ187.pdf,Public domain (US Government work)
+us_public_law_104-191_hipaa.pdf,legal,en,https://www.govinfo.gov/content/pkg/PLAW-104publ191/pdf/PLAW-104publ191.pdf,Public domain (US Government work)
+constitution_france_fr.pdf,legal,fr,https://www.conseil-constitutionnel.fr/sites/default/files/as/root/bank_mm/constitution/constitution.pdf,"Texte officiel (non protégé, CPI art. L122-5), source: Conseil constitutionnel"
+constitution_france_en.pdf,legal,en,https://www.conseil-constitutionnel.fr/sites/default/files/as/root/bank_mm/anglais/constiution_anglais_juillet2008.pdf,"Official text, source: Conseil constitutionnel"
+cnil_bpi_guide_rgpd_tpe_pme.pdf,legal,fr,https://www.cnil.fr/sites/default/files/atoms/files/bpi-cnil-rgpd_guide-tpe-pme.pdf,"CC BY-ND (CNIL), unmodified copy"
