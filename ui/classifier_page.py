@@ -88,16 +88,24 @@ else:
 st.divider()
 st.subheader("Training data")
 
-documents, report = ds.build_dataset()
-if not documents.empty:
-    table = documents[["filename", "category", "language", "license", "character_count"]]
-    st.dataframe(table, hide_index=True, width="stretch")
-for error in report.errors:
-    st.error(error)
-if report.warnings:
-    with st.expander(f"{len(report.warnings)} data warning(s)"):
-        for warning in report.warnings:
-            st.caption(warning)
+# Read the manifest only (instant). The full validation reads the text of every PDF,
+# which takes tens of seconds on the whole set: it runs when the model is retrained.
+manifest = pd.read_csv(ds.LABELS_FILE, dtype=str).fillna("") if ds.LABELS_FILE.exists() else pd.DataFrame()
+if not manifest.empty:
+    for column in ("language", "source_url", "license"):
+        if column not in manifest:
+            manifest[column] = ""
+    counts = manifest["category"].value_counts()
+    st.caption(f"{len(manifest)} labelled documents · "
+               + " · ".join(f"{cls}: {n}" for cls, n in counts.sort_index().items()))
+    st.dataframe(manifest[["filename", "category", "language", "license", "source_url"]],
+                 hide_index=True, width="stretch",
+                 column_config={"source_url": st.column_config.LinkColumn("source")})
+    undocumented = manifest[(manifest["source_url"] == "") | (manifest["license"] == "")]["filename"]
+    if len(undocumented):
+        with st.expander(f"{len(undocumented)} document(s) without a documented source or licence"):
+            for name in undocumented:
+                st.caption(name)
 
 with st.expander("Add a labelled training document", icon=":material/add:"):
     st.caption("⚠️ Training documents are versioned in Git: add only public documents whose licence "
@@ -130,7 +138,8 @@ if st.button("Retrain and compare models", type="primary", icon=":material/model
         st.success("Training finished. See the updated report above.")
         st.rerun()
     else:
-        st.error("Training failed: check the data errors above.")
+        _, report = ds.build_dataset()
+        st.error("Training failed. " + (" ".join(report.errors) or "See the terminal output."))
 if not use_embeddings:
     st.caption("Ollama is offline: the embedding model will be skipped.")
 

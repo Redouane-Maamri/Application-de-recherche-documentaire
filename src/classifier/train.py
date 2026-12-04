@@ -14,7 +14,7 @@ Methodology (see results/classifier/report.md for the latest numbers):
 * An "uncertain" threshold is calibrated on out-of-fold confidences.
 * The model is checked on the independent sample corpus (data/sample).
 * The new model replaces the current one only if it is not worse
-  (macro-F1 drop > 0.02), unless --force is given.
+  (macro-F1 drop > 0.02) on the same classes, unless --force is given.
 
 Usage:
     python -m src.classifier.train                # compare all models
@@ -344,14 +344,26 @@ def write_report(metrics: dict, warnings: list[str], promoted: bool) -> str:
     return text
 
 
-def should_promote(new_f1: float, force: bool) -> bool:
-    if force or not MODEL_FILE.exists():
+def should_promote(new_f1: float, force: bool, new_classes: list[str] | None = None,
+                   model_file: Path | None = None) -> bool:
+    """Keep the current model unless the new one is not worse on the same task.
+
+    Scores are only comparable when both models predict the same classes: a
+    5-class macro-F1 cannot be compared with a 3-class one, so a change of
+    classes always promotes the new model.
+    """
+    model_file = model_file or MODEL_FILE
+    if force or not model_file.exists():
         return True
     try:
-        current = joblib.load(MODEL_FILE)
+        current = joblib.load(model_file)
     except Exception:
         return True
-    old_f1 = current.get("macro_f1") if isinstance(current, dict) else None
+    if not isinstance(current, dict):
+        return True
+    if new_classes is not None and sorted(current.get("classes", [])) != sorted(new_classes):
+        return True
+    old_f1 = current.get("macro_f1")
     return old_f1 is None or new_f1 >= old_f1 - PROMOTION_TOLERANCE
 
 
@@ -376,7 +388,7 @@ def main(argv: list[str] | None = None) -> int:
     bundle, metrics = train(documents, use_embeddings=not args.no_embeddings)
 
     metrics["external_check"] = external_check(bundle)
-    promoted = should_promote(bundle["macro_f1"], args.force)
+    promoted = should_promote(bundle["macro_f1"], args.force, bundle["classes"])
 
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     if promoted:

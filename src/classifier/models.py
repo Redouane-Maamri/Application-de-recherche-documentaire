@@ -88,9 +88,13 @@ def make_tfidf_mlp() -> Pipeline:
 
 
 def make_embed_logreg() -> Pipeline:
+    # C=100 (weak regularisation): with the default C=1 the probabilities stayed close to
+    # uniform (median 0.22 for 5 classes), so almost every upload fell under the
+    # "uncertain" threshold. Chosen by grouped cross-validation on the development set
+    # (macro-F1 0.64 -> 0.75); the held-out test set was not used for this choice.
     return Pipeline([
         ("embed", OllamaEmbedder()),
-        ("classifier", LogisticRegression(max_iter=2000, class_weight="balanced", random_state=42)),
+        ("classifier", LogisticRegression(C=100, max_iter=5000, class_weight="balanced", random_state=42)),
     ])
 
 

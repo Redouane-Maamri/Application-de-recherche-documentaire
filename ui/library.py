@@ -17,7 +17,7 @@ from src.pipeline import (
     set_document_category,
 )
 from src.vector_store import OllamaUnavailableError
-from ui.components import category_badge, category_label, human_size, page_header
+from ui.components import category_badge, category_label, human_size, page_header, show_classification
 
 page_header("My documents", "Add PDFs and DocuMind sorts them by type, ready for your questions.")
 
@@ -31,7 +31,7 @@ with st.container(border=True):
     )
     if st.button("Add to my documents", type="primary", icon=":material/upload:", disabled=not files):
         for file in files or []:
-            with st.status(file.name, expanded=False) as status:
+            with st.status(file.name, expanded=True) as status:
                 try:
                     result = process_upload(file.name, file.getvalue())
                 except DuplicateDocumentError as exc:
@@ -48,6 +48,7 @@ with st.container(border=True):
                     st.write("Something went wrong while reading this file.")
                 else:
                     kind = category_label(result["category"])
+                    show_classification(result)
                     status.update(label=f"{result['filename']} — added ({kind})", state="complete")
 
 documents = registry.list_documents()
@@ -85,6 +86,10 @@ for doc in documents:
         with info:
             st.markdown(f"**{doc.filename}**")
             category_badge(doc.category)
+            if doc.category_source == "user":
+                st.caption("Type set by you")
+            elif doc.confidence is not None:
+                st.caption(f"Type predicted by the classifier · {doc.confidence:.0%} confidence")
             added = datetime.fromisoformat(doc.uploaded_at).strftime("%d %b %Y")
             st.caption(f"{doc.pages} pages · {human_size(doc.size_bytes)} · added {added}")
         with actions:

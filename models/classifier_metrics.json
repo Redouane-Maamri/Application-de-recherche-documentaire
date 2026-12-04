@@ -1,108 +1,184 @@
 {
-  "trained_at": "2026-12-04T19:19:01+00:00",
+  "trained_at": "2026-12-04T20:50:36+00:00",
   "selected_model": "embed_logreg",
   "selected_label": "nomic-embed-text embeddings + Logistic Regression",
-  "documents": 7,
-  "segments": 32,
+  "documents": 38,
+  "segments": 277,
   "categories": {
-    "academic": 3,
-    "technical": 2,
-    "business": 2
+    "technical": 8,
+    "academic": 8,
+    "administrative": 8,
+    "legal": 8,
+    "business": 6
   },
-  "evaluation_scheme": "leave-one-document-out",
+  "evaluation_scheme": "stratified group 5-fold x 3",
   "cross_validation": {
-    "macro_f1": 0.8412698412698413,
-    "macro_f1_std": 0.0,
-    "accuracy": 0.8571428571428571,
+    "macro_f1": 0.7492505751329283,
+    "macro_f1_std": 0.015413170276771065,
+    "accuracy": 0.7555555555555555,
     "per_class": {
       "academic": {
-        "precision": 0.75,
+        "precision": 0.7142857142857143,
+        "recall": 0.8333333333333334,
+        "f1": 0.7692307692307693,
+        "support": 6
+      },
+      "administrative": {
+        "precision": 0.6363636363636364,
         "recall": 1.0,
-        "f1": 0.8571428571428571,
-        "support": 3
+        "f1": 0.7777777777777778,
+        "support": 7
       },
       "business": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1": 0.8,
+        "support": 5
+      },
+      "legal": {
         "precision": 1.0,
-        "recall": 1.0,
-        "f1": 1.0,
-        "support": 2
+        "recall": 0.6666666666666666,
+        "f1": 0.8,
+        "support": 6
       },
       "technical": {
         "precision": 1.0,
         "recall": 0.5,
         "f1": 0.6666666666666666,
-        "support": 2
+        "support": 6
       }
     },
     "confusion_matrix": [
       [
-        3,
+        5,
+        0,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        7,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        4,
         0,
         0
       ],
       [
         0,
         2,
+        0,
+        4,
         0
       ],
       [
+        2,
         1,
         0,
-        1
+        0,
+        3
       ]
     ],
     "labels": [
       "academic",
+      "administrative",
       "business",
+      "legal",
       "technical"
     ],
     "misclassified": [
       {
+        "filename": "cnil_bpi_guide_rgpd_tpe_pme.pdf",
+        "true": "legal",
+        "predicted": "administrative",
+        "confidence": 0.457
+      },
+      {
+        "filename": "TD1 image.pdf",
+        "true": "academic",
+        "predicted": "business",
+        "confidence": 0.423
+      },
+      {
         "filename": "6 AI Engineering Projects You Should Build — Instagram Carousel.pdf",
         "true": "technical",
         "predicted": "academic",
-        "confidence": 0.35
+        "confidence": 0.647
+      },
+      {
+        "filename": "anssi_fondamentaux_sauvegarde.pdf",
+        "true": "technical",
+        "predicted": "administrative",
+        "confidence": 0.316
+      },
+      {
+        "filename": "us_public_law_104-191_hipaa.pdf",
+        "true": "legal",
+        "predicted": "administrative",
+        "confidence": 0.474
+      },
+      {
+        "filename": "irs_p583_starting_a_business.pdf",
+        "true": "business",
+        "predicted": "administrative",
+        "confidence": 0.63
+      },
+      {
+        "filename": "From Raw Data to AI-Ready Data — Instagram Carousel.pdf",
+        "true": "technical",
+        "predicted": "academic",
+        "confidence": 0.692
       }
     ]
   },
-  "holdout": null,
-  "uncertainty_threshold": 0.383,
+  "holdout": {
+    "documents": 8,
+    "macro_f1": 1.0,
+    "accuracy": 1.0
+  },
+  "uncertainty_threshold": 0.459,
   "comparison": {
     "dummy": {
       "label": "Baseline: class prior (no learning)",
-      "macro_f1": 0.19999999999999998,
+      "macro_f1": 0.09244444444444444,
       "macro_f1_std": 0.0,
-      "accuracy": 0.42857142857142855
+      "accuracy": 0.16666666666666666
     },
     "tfidf_logreg": {
       "label": "TF-IDF + Logistic Regression",
-      "macro_f1": 0.7222222222222222,
-      "macro_f1_std": 0.0,
-      "accuracy": 0.7142857142857143
+      "macro_f1": 0.6241053826347944,
+      "macro_f1_std": 0.04510570365837759,
+      "accuracy": 0.6444444444444445
     },
     "tfidf_nb": {
       "label": "TF-IDF + Complement Naive Bayes",
-      "macro_f1": 0.48888888888888893,
-      "macro_f1_std": 0.0,
-      "accuracy": 0.5714285714285714
+      "macro_f1": 0.5988888888888889,
+      "macro_f1_std": 0.009428090415820642,
+      "accuracy": 0.6111111111111112
     },
     "tfidf_linearsvc": {
       "label": "TF-IDF + Linear SVM",
-      "macro_f1": 0.7222222222222222,
-      "macro_f1_std": 0.0,
-      "accuracy": 0.7142857142857143
+      "macro_f1": 0.6679540503069915,
+      "macro_f1_std": 0.00724030102956246,
+      "accuracy": 0.6777777777777777
     },
     "embed_logreg": {
       "label": "nomic-embed-text embeddings + Logistic Regression",
-      "macro_f1": 0.8412698412698413,
-      "macro_f1_std": 0.0,
-      "accuracy": 0.8571428571428571
+      "macro_f1": 0.7492505751329283,
+      "macro_f1_std": 0.015413170276771065,
+      "accuracy": 0.7555555555555555
     },
     "tfidf_mlp": {
       "label": "TF-IDF + neural network (NumPy, trained from scratch)",
-      "macro_f1": 0.8412698412698413,
-      "macro_f1_std": 0.0,
-      "accuracy": 0.8571428571428571
+      "macro_f1": 0.6701544860368389,
+      "macro_f1_std": 0.010520622668381139,
+      "accuracy": 0.6777777777777777
     }
   },
   "external_check": [
@@ -110,33 +186,33 @@
       "filename": "aquasense_manual_en.pdf",
       "true_category": "technical",
       "in_trained_classes": true,
-      "predicted": "uncertain",
-      "confidence": 0.34,
-      "correct": false
+      "predicted": "technical",
+      "confidence": 0.74,
+      "correct": true
     },
     {
       "filename": "ml_course_notes_fr.pdf",
       "true_category": "academic",
       "in_trained_classes": true,
       "predicted": "academic",
-      "confidence": 0.397,
+      "confidence": 0.572,
       "correct": true
     },
     {
       "filename": "nordatech_q3_2026_report_en.pdf",
       "true_category": "business",
       "in_trained_classes": true,
-      "predicted": "uncertain",
-      "confidence": 0.38,
-      "correct": false
+      "predicted": "business",
+      "confidence": 0.891,
+      "correct": true
     },
     {
       "filename": "politique_teletravail_fr.pdf",
       "true_category": "administrative",
-      "in_trained_classes": false,
-      "predicted": "uncertain",
-      "confidence": 0.346,
-      "correct": true
+      "in_trained_classes": true,
+      "predicted": "legal",
+      "confidence": 0.525,
+      "correct": false
     }
   ]
 }
