@@ -1,5 +1,5 @@
 {
-  "trained_at": "2026-12-03T19:38:14+00:00",
+  "trained_at": "2026-12-04T19:19:01+00:00",
   "selected_model": "embed_logreg",
   "selected_label": "nomic-embed-text embeddings + Logistic Regression",
   "documents": 7,
@@ -94,6 +94,12 @@
     },
     "embed_logreg": {
       "label": "nomic-embed-text embeddings + Logistic Regression",
+      "macro_f1": 0.8412698412698413,
+      "macro_f1_std": 0.0,
+      "accuracy": 0.8571428571428571
+    },
+    "tfidf_mlp": {
+      "label": "TF-IDF + neural network (NumPy, trained from scratch)",
       "macro_f1": 0.8412698412698413,
       "macro_f1_std": 0.0,
       "accuracy": 0.8571428571428571

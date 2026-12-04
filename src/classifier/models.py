@@ -15,6 +15,7 @@ from sklearn.naive_bayes import ComplementNB
 from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
 
+from src.classifier.neural import NumpyMLPClassifier
 from src.documind.config import settings
 from src.vector_store import call_ollama
 
@@ -82,6 +83,10 @@ def make_tfidf_nb() -> Pipeline:
     return Pipeline([("tfidf", _tfidf()), ("classifier", ComplementNB(alpha=0.3))])
 
 
+def make_tfidf_mlp() -> Pipeline:
+    return Pipeline([("tfidf", _tfidf()), ("classifier", NumpyMLPClassifier())])
+
+
 def make_embed_logreg() -> Pipeline:
     return Pipeline([
         ("embed", OllamaEmbedder()),
@@ -96,6 +101,8 @@ CANDIDATES: dict[str, tuple[str, Callable[[], Pipeline]]] = {
     "tfidf_nb": ("TF-IDF + Complement Naive Bayes", make_tfidf_nb),
     "tfidf_linearsvc": ("TF-IDF + Linear SVM", make_tfidf_linearsvc),
     "embed_logreg": ("nomic-embed-text embeddings + Logistic Regression", make_embed_logreg),
+    # Most parameters (~1.3 M for ~30 segments): last, so it only wins with a strictly better score.
+    "tfidf_mlp": ("TF-IDF + neural network (NumPy, trained from scratch)", make_tfidf_mlp),
 }
 NEEDS_OLLAMA = {"embed_logreg"}
 

@@ -1,6 +1,6 @@
 # Document classifier — evaluation report
 
-- Trained: 2026-12-03T19:38:14+00:00 · selected model: **nomic-embed-text embeddings + Logistic Regression** (promoted)
+- Trained: 2026-12-04T19:19:01+00:00 · selected model: **nomic-embed-text embeddings + Logistic Regression** (promoted)
 - Data: 7 documents, 32 segments · academic: 3, business: 2, technical: 2
 - Evaluation: leave-one-document-out, grouped by document (no leakage)
 - Uncertainty threshold: 0.383
@@ -14,6 +14,7 @@
 | TF-IDF + Complement Naive Bayes | 0.49 | 0.00 | 0.57 |
 | TF-IDF + Linear SVM | 0.72 | 0.00 | 0.71 |
 | nomic-embed-text embeddings + Logistic Regression **(selected)** | 0.84 | 0.00 | 0.86 |
+| TF-IDF + neural network (NumPy, trained from scratch) | 0.84 | 0.00 | 0.86 |
 
 ## Per-class results (selected model)
 
