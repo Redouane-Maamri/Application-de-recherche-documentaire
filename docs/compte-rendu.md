@@ -103,7 +103,7 @@ Retrouver une information précise dans plusieurs PDF (cours, rapports, manuels,
 
 ### 3.3 Qualité logicielle
 
-83 tests automatisés (unitaires, intégration sur une vraie base ChromaDB avec embeddings simulés, interface avec Streamlit AppTest), couverture mesurée de 66 %, typage vérifié par mypy, lint par ruff. L'image Docker (1,2 Go) a été construite et testée : application saine, import d'un PDF et réponse correcte via Ollama.
+94 tests automatisés (unitaires, intégration sur une vraie base ChromaDB avec embeddings simulés, interface avec Streamlit AppTest), couverture mesurée de 66 %, typage vérifié par mypy, lint par ruff. L'image Docker (1,2 Go) a été construite et testée : application saine, import d'un PDF et réponse correcte via Ollama. L'application se lance aussi par un double-clic (`DocuMind.bat` sous Windows, `DocuMind.command` sous macOS, `documind.sh` sous Linux) : `launcher.py` installe l'environnement, démarre Ollama, télécharge les modèles, entraîne le classifieur et ouvre l'application, accessible uniquement depuis la machine locale ; testé sur une copie neuve sous macOS, à valider sous Windows.
 
 ---
 

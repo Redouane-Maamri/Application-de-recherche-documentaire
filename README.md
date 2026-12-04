@@ -240,7 +240,7 @@ tests/                     Unit, integration and UI tests (Ollama mocked)
 ```bash
 ruff check .          # lint
 mypy                  # type checking
-pytest --cov          # 83 tests: unit, integration (real ChromaDB, fake embeddings), UI (AppTest)
+pytest --cov          # 94 tests: unit, integration (real ChromaDB, fake embeddings), UI (AppTest)
 ```
 
 The same checks, a Docker build and a container health check run in GitHub Actions on every push and

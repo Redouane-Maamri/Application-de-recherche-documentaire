@@ -15,9 +15,10 @@
 
 | Attendu | État | Preuve dans le dépôt |
 | --- | --- | --- |
+| Lancement par double-clic (Windows, macOS, Linux) | Lanceur testé sur une copie neuve sous macOS ; fichier Windows à valider | `DocuMind.bat`, `DocuMind.command`, `documind.sh`, `launcher.py` |
 | Lancement en une commande sur une machine vierge | Image construite et testée : conteneur sain, import d'un PDF et réponse correcte | `Dockerfile`, `compose.yaml` ; `docker compose up --build` |
 | Intégration continue | Configurée : lint, typage, tests, construction de l'image, test de santé ; s'exécute à l'ouverture des pull requests | `.github/workflows/ci.yml` |
-| Tests et qualité | 83 tests réussis, couverture 66 %, mypy et ruff sans erreur | `tests/`, `pyproject.toml` |
+| Tests et qualité | 94 tests réussis, couverture 66 %, mypy et ruff sans erreur | `tests/`, `pyproject.toml` |
 | Évaluation chiffrée | Banc sur 30 questions, 5 ablations, test d'injection de prompt | `evaluation/`, `results/eval/` |
 | Compte rendu | Rédigé (19 pages) | `docs/rapport/DocuMind_AI_Rapport.pdf` |
 | Préparation de la soutenance | Plan, script de démonstration, questions probables ; 13 diapositives | `docs/soutenance.md`, `docs/soutenance/DocuMind_AI_Soutenance.pptx` |

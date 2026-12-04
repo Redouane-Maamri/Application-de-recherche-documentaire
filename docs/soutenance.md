@@ -26,7 +26,7 @@ Démo **en direct sur l'application conteneurisée** (une démo enregistrée lim
 | 7 | Résultats L2 → L3 | Exactitude 90 → **93–97 %** (3 exécutions) ; citations 16 → **64–76 %** ; refus à tort 12 → **0 %** ; questions croisées 33 → 67 % ; latence 4,5 → 5,9 s | Mouad | 1:00 |
 | 8 | Choix comparés | Préfixes nomic **testés et rejetés** (Recall@5 100 → 96 %) ; cosinus = L2 ; 5 passages au lieu de 3 ; citations numérotées | Redouane | 0:45 |
 | 9 | Classifieur | Données : 7 → **38 documents publics, 5 types**, source et licence pour chacun ; 6 modèles comparés en validation croisée groupée : embeddings 0,75, réseau de neurones NumPy entraîné de zéro 0,67, référence 0,09 ; **jeu de test séparé 8/8**, corpus d'exemple 3/4 ; avant, tout était « non classé » (probabilités presque uniformes, C = 1 → C = 100) | Mouad | 0:45 |
-| 10 | Qualité et déploiement | 78 tests, couverture 66 %, mypy, ruff ; Docker en une commande ; CI GitHub Actions | Mouad | 0:30 |
+| 10 | Qualité et déploiement | 94 tests, couverture 66 %, mypy, ruff ; double-clic (DocuMind.bat / .command) ou Docker en une commande ; CI GitHub Actions | Mouad | 0:30 |
 | 11 | Limites et suite | Citations variables (modèle 3B), corpus fictif, peu de données classifieur, pas d'OCR ni d'API. Pistes classées par priorité | Redouane | 0:45 |
 | 12 | Organisation | Branches + pull requests relues par l'autre, répartition des tâches. Merci — questions | Les deux | 0:15 |
 
@@ -70,7 +70,8 @@ OLLAMA_HOST=http://host.docker.internal:11434 docker compose up --build --no-dep
 |---|---|
 | Réponse lente (> 15 s) | Continuer à parler du schéma pendant la génération ; ne pas relancer |
 | Ollama ne répond pas | `ollama serve` dans un terminal ; le bandeau de l'application l'indique en clair |
-| Docker ne démarre pas | Lancer `streamlit run app.py` en local (moins bien noté que Docker, mieux qu'aucune démo) |
+| Docker ne démarre pas | Double-cliquer sur `DocuMind.command` (ou `DocuMind.bat` sous Windows) : même application, sans Docker |
+| Le lanceur échoue aussi | Lancer `streamlit run app.py` en local (moins bien noté que Docker, mieux qu'aucune démo) |
 | Mauvaise réponse en direct | L'assumer : « c'est l'erreur de citation mesurée à 64–76 % ; voici pourquoi » — c'est du regard critique (S3) |
 | `--sample 3` trop long | Montrer la page **/evaluation** à la place |
 
@@ -107,7 +108,7 @@ Chacun doit pouvoir répondre seul. Le nom indique qui prépare la réponse en p
 | Le classifieur annonçait F1 = 1,0 : qu'est-ce qui a changé ? | Ce score venait de 2 plis sur 7 documents. Avec une validation groupée par document, le même modèle fait 0,72. Depuis, le jeu est passé à 38 documents et 5 types : 0,75 en validation croisée et 8/8 sur un jeu de test séparé. |
 | Qu'est-ce qu'une fuite de données ici ? | Des segments d'un même document dans l'entraînement et le test. On groupe la validation par document pour l'éviter. |
 | Comment l'application se lance-t-elle sur une autre machine ? | `docker compose up --build` : Ollama, téléchargement des modèles, application. Testé sur [machine de Mouad]. |
-| Que vérifie la CI ? | Lint (ruff), typage (mypy), 78 tests avec couverture, construction de l'image Docker et test de santé. |
+| Que vérifie la CI ? | Lint (ruff), typage (mypy), 94 tests avec couverture, construction de l'image Docker et test de santé. |
 
 ### Regard critique — les deux
 
