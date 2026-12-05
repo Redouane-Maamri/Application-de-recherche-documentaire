@@ -50,3 +50,10 @@ def test_diversify_caps_passages_per_document():
 def test_diversify_fills_up_when_only_one_document_exists():
     ranked = [_p("a", d / 10) for d in range(6)]
     assert len(diversify(ranked, k=5, max_per_source=2)) == 5
+
+def test_validate_pdf_bytes_rejects_empty_file():
+    with pytest.raises(InvalidDocumentError):
+        validate_pdf_bytes(b"")
+
+
+    
