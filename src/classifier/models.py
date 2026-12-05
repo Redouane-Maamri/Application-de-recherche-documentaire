@@ -15,6 +15,7 @@ from sklearn.naive_bayes import ComplementNB
 from sklearn.pipeline import Pipeline
 from sklearn.svm import LinearSVC
 
+from src.classifier.neural import NumpyMLPClassifier
 from src.documind.config import settings
 from src.vector_store import call_ollama
 
@@ -82,10 +83,18 @@ def make_tfidf_nb() -> Pipeline:
     return Pipeline([("tfidf", _tfidf()), ("classifier", ComplementNB(alpha=0.3))])
 
 
+def make_tfidf_mlp() -> Pipeline:
+    return Pipeline([("tfidf", _tfidf()), ("classifier", NumpyMLPClassifier())])
+
+
 def make_embed_logreg() -> Pipeline:
+    # C=100 (weak regularisation): with the default C=1 the probabilities stayed close to
+    # uniform (median 0.22 for 5 classes), so almost every upload fell under the
+    # "uncertain" threshold. Chosen by grouped cross-validation on the development set
+    # (macro-F1 0.64 -> 0.75); the held-out test set was not used for this choice.
     return Pipeline([
         ("embed", OllamaEmbedder()),
-        ("classifier", LogisticRegression(max_iter=2000, class_weight="balanced", random_state=42)),
+        ("classifier", LogisticRegression(C=100, max_iter=5000, class_weight="balanced", random_state=42)),
     ])
 
 
@@ -96,6 +105,8 @@ CANDIDATES: dict[str, tuple[str, Callable[[], Pipeline]]] = {
     "tfidf_nb": ("TF-IDF + Complement Naive Bayes", make_tfidf_nb),
     "tfidf_linearsvc": ("TF-IDF + Linear SVM", make_tfidf_linearsvc),
     "embed_logreg": ("nomic-embed-text embeddings + Logistic Regression", make_embed_logreg),
+    # Most parameters (~1.3 M for ~30 segments): last, so it only wins with a strictly better score.
+    "tfidf_mlp": ("TF-IDF + neural network (NumPy, trained from scratch)", make_tfidf_mlp),
 }
 NEEDS_OLLAMA = {"embed_logreg"}
 

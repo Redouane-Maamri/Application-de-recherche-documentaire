@@ -117,3 +117,19 @@ def test_add_document_appends_manifest_and_rejects_duplicates(tmp_path):
         add_document(pdf, "academic", labels_file=labels, pdf_folder=folder)
     with pytest.raises(ValueError, match="Unknown category"):
         add_document(pdf, "poetry", labels_file=labels, pdf_folder=folder)
+
+
+def test_promotion_compares_only_models_with_the_same_classes(tmp_path):
+    import joblib
+
+    from src.classifier.train import should_promote
+
+    current = tmp_path / "model.joblib"
+    joblib.dump({"classes": ["academic", "business", "technical"], "macro_f1": 0.84}, current)
+    three = ["academic", "business", "technical"]
+    five = three + ["administrative", "legal"]
+
+    assert not should_promote(0.70, False, three, current)  # same task, clearly worse
+    assert should_promote(0.83, False, three, current)      # within tolerance
+    assert should_promote(0.67, False, five, current)       # new classes: scores not comparable
+    assert should_promote(0.10, True, three, current)       # --force

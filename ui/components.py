@@ -78,6 +78,25 @@ def category_badge(category: str) -> None:
              color=CATEGORY_COLORS.get(category, "gray"))  # type: ignore[arg-type]
 
 
+def show_classification(result: dict) -> None:
+    """Explain the classifier's decision for one uploaded document: type, confidence, all scores."""
+    scores: dict = result.get("scores") or {}
+    if not scores:
+        st.caption("The document type could not be predicted for this file; you can choose it below.")
+        return
+    best, confidence = result.get("best_guess", result["category"]), float(result["confidence"])
+    threshold = float(result.get("threshold") or 0.0)
+    if result["category"] in CATEGORY_ICONS and result["category"] not in ("uncertain", "unclassified"):
+        st.markdown(f"Predicted type: **{category_label(best)}** · confidence **{confidence:.0%}**")
+    else:
+        st.markdown(f"Not sure enough: best guess **{category_label(best)}** ({confidence:.0%}), below the "
+                    f"{threshold:.0%} confidence needed. You can set the type in the list below.")
+    for category, score in scores.items():
+        st.progress(min(max(float(score), 0.0), 1.0), text=f"{category_label(category)} · {float(score):.0%}")
+    st.caption(f"Model: {result.get('model') or 'unknown'} · trained on the documents in data/training "
+               "(see the /classifier page).")
+
+
 def human_size(num_bytes: int) -> str:
     size = float(num_bytes)
     for unit in ("B", "KB", "MB"):
