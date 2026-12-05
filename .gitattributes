@@ -1,0 +1,4 @@
+# Line endings for the launchers (double-click files must work on each system)
+*.bat text eol=crlf
+*.command text eol=lf
+*.sh text eol=lf
