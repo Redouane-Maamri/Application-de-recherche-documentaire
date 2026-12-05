@@ -265,3 +265,18 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the step-by-step workflow and the rem
 - **Type:** Machine Learning and Retrieval-Augmented Generation
 
 Academic project developed for educational purposes.
+
+
+Add-Content -Path README.md -Encoding UTF8 -Value @'
+
+## Troubleshooting (Windows)
+
+Problems met while installing the project on a clean Windows machine, and their fixes:
+
+| Problem | Fix |
+|---|---|
+| `winget` or `py` not recognised in PowerShell | Install Python 3.11 from python.org ("Windows installer (64-bit)") and tick "Add python.exe to PATH" |
+| `python --version` still shows 3.10 after installing 3.11 | Delete `.venv` and recreate it with the full path: `& "$env:LOCALAPPDATA\Programs\Python\Python311\python.exe" -m venv .venv` |
+| `Activate.ps1` refused ("l'exécution de scripts est désactivée") | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`, then activate again |
+| `&&` gives an error in Windows PowerShell 5 | Run the commands one by one |
+| pandas or numpy fail to install | The project requires Python 3.11 or newer |
