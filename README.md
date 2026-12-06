@@ -28,6 +28,24 @@ For the project defence, two technical pages are kept out of the menu but reacha
 
 ## Quick start
 
+### Easiest — double-click
+
+Install two free programs once: [Python 3.11+](https://www.python.org/downloads/) (on Windows, tick
+**Add python.exe to PATH**) and [Ollama](https://ollama.com/download). Then download the project
+(**Code → Download ZIP** on GitHub, unzip it) and double-click:
+
+| System | File to open |
+|---|---|
+| Windows | `DocuMind.bat` |
+| macOS | `DocuMind.command` (the file is not signed: the first time, right-click → **Open** → **Open**; on macOS 15+, **System Settings → Privacy & Security → Open Anyway**) |
+| Linux | `./documind.sh` in a terminal |
+
+The first start needs internet and takes about 10 minutes: it installs the Python packages, downloads
+the two models (~2.2 GB) and trains the classifier. Later starts take a few seconds and work offline.
+The app opens in the browser; keep the black window open while using it and close it to stop.
+If something is missing, the window says what and opens the download page.
+Everything is done by [`launcher.py`](launcher.py) (`python launcher.py --check` prepares without starting).
+
 ### Option A — Docker (one command)
 
 ```bash
@@ -174,6 +192,7 @@ fact has a known page. The harness uses its own index (`chroma_eval/`).
 python -m evaluation.run_rag --tag mytest           # full run → results/eval/mytest.{json,md}
 python -m evaluation.run_rag --retrieval-only       # retrieval metrics only (no LLM)
 python -m evaluation.run_rag --sample 3             # 3 random cases, printed (live demo)
+python -m evaluation.run_rag --sample 3 --skip-index  # same, reusing the index (seconds)
 python -m evaluation.compare baseline mytest        # side-by-side table
 python -m evaluation.injection_test               # prompt-injection test (hidden instructions in a PDF)
 ```
@@ -222,7 +241,7 @@ tests/                     Unit, integration and UI tests (Ollama mocked)
 ```bash
 ruff check .          # lint
 mypy                  # type checking
-pytest --cov          # 83 tests: unit, integration (real ChromaDB, fake embeddings), UI (AppTest)
+pytest --cov          # 94 tests: unit, integration (real ChromaDB, fake embeddings), UI (AppTest)
 ```
 
 The same checks, a Docker build and a container health check run in GitHub Actions on every push and

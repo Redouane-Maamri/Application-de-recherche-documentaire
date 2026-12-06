@@ -49,7 +49,8 @@ with st.container(border=True):
                 else:
                     kind = category_label(result["category"])
                     show_classification(result)
-                    status.update(label=f"{result['filename']} — added ({kind})", state="complete")
+                    status.update(label=f"{result['filename']} — added ({kind})", state="complete",
+                                  expanded=True)  # keep the type and the scores visible
 
 documents = registry.list_documents()
 

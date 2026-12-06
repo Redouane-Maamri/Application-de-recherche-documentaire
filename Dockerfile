@@ -14,11 +14,16 @@ RUN pip install -r requirements.txt
 
 COPY . .
 
-# Train the classifier at build time from the versioned training PDFs,
-# so the image is self-contained and reproducible. Ollama is not available
-# during the build, so the TF-IDF models are used (no embedding candidate).
-RUN python -m src.classifier.preprocessing \
-    && python -m src.classifier.train --no-embeddings
+# Classifier: reuse models/document_classifier.joblib when it was trained before the
+# build (python -m src.classifier.train, with Ollama running: the embedding model, the
+# most accurate one). Otherwise train at build time from the versioned training PDFs;
+# Ollama is not available during the build, so only the TF-IDF candidates are used.
+RUN if [ -f models/document_classifier.joblib ]; then \
+        echo "Using the classifier trained before the build"; \
+    else \
+        python -m src.classifier.preprocessing \
+        && python -m src.classifier.train --no-embeddings; \
+    fi
 
 RUN useradd --create-home --uid 1000 documind \
     && mkdir -p chroma_db data/documents logs \

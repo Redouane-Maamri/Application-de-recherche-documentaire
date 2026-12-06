@@ -57,6 +57,13 @@ def test_resolve_citations_leaves_invalid_numbers_untouched():
     assert answer == "See [7]." and cited == []
 
 
+def test_resolve_citations_drops_a_copied_passage_header():
+    answer, _ = rag.resolve_citations("18 months [1] (manual.pdf, page 1). Other [2] (report.pdf, page 9).",
+                                      PASSAGES)
+    assert answer == ("18 months [Source: manual.pdf, page 1]. "
+                      "Other [Source: manual.pdf, page 2] (report.pdf, page 9).")
+
+
 @pytest.fixture
 def fake_backend(monkeypatch, tmp_path):
     calls = {"chat": 0}
