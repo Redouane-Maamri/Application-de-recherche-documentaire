@@ -15,6 +15,7 @@ chroma_eval
 data/documents
 data/training/processed_documents.csv
 models/*.joblib
+!models/document_classifier.joblib
 logs
 *.md
 !README.md
