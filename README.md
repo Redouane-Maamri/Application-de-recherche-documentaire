@@ -192,6 +192,7 @@ fact has a known page. The harness uses its own index (`chroma_eval/`).
 python -m evaluation.run_rag --tag mytest           # full run → results/eval/mytest.{json,md}
 python -m evaluation.run_rag --retrieval-only       # retrieval metrics only (no LLM)
 python -m evaluation.run_rag --sample 3             # 3 random cases, printed (live demo)
+python -m evaluation.run_rag --sample 3 --skip-index  # same, reusing the index (seconds)
 python -m evaluation.compare baseline mytest        # side-by-side table
 python -m evaluation.injection_test               # prompt-injection test (hidden instructions in a PDF)
 ```

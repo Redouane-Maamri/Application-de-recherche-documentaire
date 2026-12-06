@@ -40,13 +40,19 @@ Démo **en direct sur l'application conteneurisée** (une démo enregistrée lim
 
 ```bash
 # Ollama natif (plus rapide sur Mac), puis l'application conteneurisée
-OLLAMA_HOST=http://host.docker.internal:11434 docker compose up --build --no-deps app
+OLLAMA_HOST=http://host.docker.internal:11434 docker compose up --build --no-deps -d app
+# Index d'évaluation, une seule fois (≈ 9 min) : la démo le réutilise ensuite (≈ 15 s)
+docker compose exec app python -m evaluation.run_rag --sample 1
 ```
+
+L'image reprend le classifieur entraîné sur le Mac (`models/document_classifier.joblib`,
+modèle embeddings, F1 0,75). Sans ce fichier, Docker entraîne le modèle TF-IDF, moins sûr :
+les quatre PDF de démo sortent alors « Uncategorized ».
 
 1. Ouvrir http://localhost:8501 et **réinitialiser** : supprimer les documents de test dans « My documents ».
 2. **Préchauffer le modèle** : poser une question quelconque (la première réponse est lente), puis « New chat ».
 3. Préparer un PDF à importer en direct (ex. `data/sample/aquasense_manual_en.pdf`) dans un dossier facile d'accès.
-4. Ouvrir un terminal dans le dossier du projet (pour la commande `--sample 3`).
+4. Ouvrir un terminal dans le dossier du projet (pour la commande d'évaluation).
 5. Ouvrir les pages techniques dans des onglets : http://localhost:8501/evaluation et http://localhost:8501/classifier.
 
 ### Déroulé
@@ -61,7 +67,7 @@ OLLAMA_HOST=http://host.docker.internal:11434 docker compose up --build --no-dep
 | 2:30 | « What is the price of the AquaSense 300? » | « L'information n'existe pas : l'assistant le dit au lieu d'inventer. » |
 | 3:00 | Choisir un document dans **Search in** → « De quoi parle ce document ? » | « Sur un document choisi, il lit le document dans l'ordre pour le résumer. » |
 | 3:40 | **My documents** : corriger le type de la politique de télétravail (prédite « Juridique » au lieu d'« Administratif »), montrer le filtre par type dans Ask | « Le modèle se trompe sur des types voisins ; l'utilisateur corrige en un clic. Sous le seuil de confiance, il dit « non classé » plutôt que d'inventer. » |
-| 4:10 | Terminal : `python -m evaluation.run_rag --sample 3` (ou onglet **/evaluation**) | « Trois cas du jeu de test tirés au hasard, avec le résultat attendu. » |
+| 4:10 | Terminal : `docker compose exec app python -m evaluation.run_rag --sample 3 --skip-index --seed 2` (ou onglet **/evaluation**) | « Trois cas du jeu de test tirés au hasard, avec le résultat attendu. » |
 | 5:00 | Retour aux diapos | |
 
 ### Plan B
