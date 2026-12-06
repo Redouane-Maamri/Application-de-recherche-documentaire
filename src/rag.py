@@ -51,6 +51,7 @@ _FRENCH_HINT_RE = re.compile(
     re.IGNORECASE,
 )
 _NUMBER_CITATION_RE = re.compile(r"\[(\d+(?:\s*[,;]\s*\d+)*)\]")
+_COPIED_HEADER_RE = re.compile(r"(\[Source: ([^\]]+?), page (\d+)\])\s*\(\s*\2\s*,\s*page\s*\3\s*\)")
 
 NOT_FOUND_EN = "I couldn't find this information in the indexed documents."
 NOT_FOUND_FR = "Je n'ai pas trouvé cette information dans les documents indexés."
@@ -138,7 +139,10 @@ def resolve_citations(answer: str, passages: list[dict]) -> tuple[str, list[dict
             labels.append(f"[Source: {passage['source']}, page {passage['page']}]")
         return "".join(labels)
 
-    return _NUMBER_CITATION_RE.sub(replace, answer), cited
+    resolved = _NUMBER_CITATION_RE.sub(replace, answer)
+    # The model sometimes copies the passage header "(file, page N)" after the marker.
+    resolved = _COPIED_HEADER_RE.sub(r"\1", resolved)
+    return resolved, cited
 
 
 def _generate(context: str, question: str, on_token: Callable[[str], None] | None) -> str:
