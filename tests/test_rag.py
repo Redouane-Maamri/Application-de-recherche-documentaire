@@ -173,3 +173,16 @@ def test_strip_injections_removes_instructions_to_the_ai(text):
 def test_strip_injections_keeps_normal_text_untouched():
     text = "Le projet ignore les PDF scannés.\nLes instructions de montage sont page 2."
     assert rag.strip_injections(text) == (text, 0)
+
+
+def test_leading_pile_of_labels_moves_after_the_first_sentence():
+    passages = [{"source": "TD1.pdf", "page": 1, "text": "a"}, {"source": "TD1.pdf", "page": 2, "text": "b"}]
+    raw = "[1] [1] [2] [2] The TD covers histograms. It also covers gamma."
+    answer, _ = rag.resolve_citations(raw, passages)
+    assert answer == ("The TD covers histograms [Source: TD1.pdf, page 1][Source: TD1.pdf, page 2]. "
+                      "It also covers gamma.")
+
+
+def test_repeated_identical_labels_are_kept_once():
+    passages = [{"source": "a.pdf", "page": 1, "text": "a"}]
+    assert rag.resolve_citations("It is red [1][1].", passages)[0] == "It is red [Source: a.pdf, page 1]."

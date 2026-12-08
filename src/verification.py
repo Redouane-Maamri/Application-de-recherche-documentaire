@@ -40,9 +40,12 @@ _FACT_RE = re.compile(r"[\w€$£%][\w€$£%.,/:-]*")
 _SPACE_IN_NUMBER_RE = re.compile(r"(?<=\d)[\s  ](?=\d)")
 # Sentences that only report missing information are not claims to verify.
 _NO_CLAIM_RE = re.compile(
-    r"(do(es)? not (contain|mention|provide|include|specify)|not (found|mentioned|provided|specified)|"
+    r"(do(es)? not (contain|mention|provide|include|specify|define)|"
+    r"not (directly |explicitly |clearly )?"
+    r"(found|mentioned|provided|specified|defined|stated|described|explained)|"
     r"no (information|mention|details?)|couldn't find|could not find|"
-    r"ne (contien|mentionn|précis|fourni|donn)\w*|pas (trouvé|mentionné|précisé|indiqué)|"
+    r"ne (contien|mentionn|précis|fourni|donn|défini)\w*|pas (directement |explicitement )?"
+    r"(trouvé|mentionné|précisé|indiqué|défini|décrit|expliqué)|"
     r"aucune (information|mention|précision))",
     re.IGNORECASE,
 )

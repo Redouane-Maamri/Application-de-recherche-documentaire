@@ -100,13 +100,20 @@ def show_verification(message: dict) -> None:
     check = message.get("verification")
     if message.get("abstained") or not check or not check.get("checked"):
         return
-    verified, checked = check["verified"], check["checked"]
+    statuses = [claim["status"] for claim in check["claims"]]
+    verified, checked = statuses.count("verified"), len(statuses)
     if verified == checked:
         st.badge(f"{verified}/{checked} sentences verified against the sources",
                  icon=":material/verified:", color="green")
     else:
-        st.badge(f"{verified}/{checked} sentences verified · check the others",
-                 icon=":material/report:", color="orange")
+        parts = [f"{verified}/{checked} verified"]
+        for status, words in (("partial", "partly supported"), ("wrong_citation", "wrong page cited"),
+                              ("unsupported", "not found in the source")):
+            if statuses.count(status):
+                parts.append(f"{statuses.count(status)} {words}")
+        alarm = "unsupported" in statuses or "wrong_citation" in statuses
+        st.badge(" · ".join(parts), icon=":material/report:" if alarm else ":material/rule:",
+                 color="orange" if alarm else "blue")
     with st.expander("Proof for each sentence", icon=":material/fact_check:"):
         for claim in check["claims"]:
             icon, color, label = VERIFICATION_STYLE[claim["status"]]

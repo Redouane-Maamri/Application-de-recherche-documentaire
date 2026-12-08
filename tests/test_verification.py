@@ -68,6 +68,7 @@ def test_each_sentence_is_checked_separately():
     "This information is directly stated in (manual.pdf, page 1).",
     "(manual.pdf, page 3)",
     "Yes [1].",
+    "Regular expressions are not directly defined in the provided documents.",
 ])
 def test_sentences_without_a_fact_to_check_are_skipped(answer):
     result = check(answer)

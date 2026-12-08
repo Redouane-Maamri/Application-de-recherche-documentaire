@@ -54,6 +54,12 @@ _FRENCH_HINT_RE = re.compile(
 _NUMBER_CITATION_RE = re.compile(r"\[(\d+(?:\s*[,;]\s*\d+)*)\]")
 _COPIED_HEADER_RE = re.compile(r"(\[Source: ([^\]]+?), page (\d+)\])\s*\(\s*\2\s*,\s*page\s*\3\s*\)")
 
+_LABEL = r"\[Source: [^\]]+\]"
+_REPEATED_LABEL_RE = re.compile(rf"({_LABEL})(?:\s*\1)+")
+# Labels piled up before the first sentence: "[Source: a, page 1][Source: a, page 2] The TD covers..."
+_LEADING_LABELS_RE = re.compile(rf"^\s*((?:{_LABEL}\s*)+)(?=[A-ZÀ-Ý])")
+_FIRST_SENTENCE_END_RE = re.compile(r"[.!?](?=\s|$)")
+
 NOT_FOUND_EN = "I couldn't find this information in the indexed documents."
 NOT_FOUND_FR = "Je n'ai pas trouvé cette information dans les documents indexés."
 
@@ -143,7 +149,20 @@ def resolve_citations(answer: str, passages: list[dict]) -> tuple[str, list[dict
     resolved = _NUMBER_CITATION_RE.sub(replace, answer)
     # The model sometimes copies the passage header "(file, page N)" after the marker.
     resolved = _COPIED_HEADER_RE.sub(r"\1", resolved)
-    return resolved, cited
+    return _tidy_labels(resolved), cited
+
+
+def _tidy_labels(text: str) -> str:
+    """Drop repeated labels and move a pile of leading labels after the first sentence."""
+    text = _REPEATED_LABEL_RE.sub(r"\1", text)
+    leading = _LEADING_LABELS_RE.match(text)
+    if not leading:
+        return text
+    labels = list(dict.fromkeys(re.findall(_LABEL, leading.group(1))))
+    rest = text[leading.end():]
+    end = _FIRST_SENTENCE_END_RE.search(rest)
+    cut = end.start() if end else len(rest.rstrip())
+    return f"{rest[:cut].rstrip()} {''.join(labels)}{rest[cut:]}"
 
 
 def _generate(context: str, question: str, on_token: Callable[[str], None] | None) -> str:
