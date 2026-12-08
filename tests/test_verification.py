@@ -69,6 +69,7 @@ def test_each_sentence_is_checked_separately():
     "(manual.pdf, page 3)",
     "Yes [1].",
     "Regular expressions are not directly defined in the provided documents.",
+    "Therefore, no answer can be derived from these sources regarding the part number.",
 ])
 def test_sentences_without_a_fact_to_check_are_skipped(answer):
     result = check(answer)

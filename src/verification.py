@@ -43,7 +43,8 @@ _NO_CLAIM_RE = re.compile(
     r"(do(es)? not (contain|mention|provide|include|specify|define)|"
     r"not (directly |explicitly |clearly )?"
     r"(found|mentioned|provided|specified|defined|stated|described|explained)|"
-    r"no (information|mention|details?)|couldn't find|could not find|"
+    r"no (information|mention|details?|answer)|couldn't find|could not find|"
+    r"(cannot|can't|could not) be (derived|determined|answered|found|inferred)|"
     r"ne (contien|mentionn|précis|fourni|donn|défini)\w*|pas (directement |explicitement )?"
     r"(trouvé|mentionné|précisé|indiqué|défini|décrit|expliqué)|"
     r"aucune (information|mention|précision))",
