@@ -87,6 +87,41 @@ def show_sources(message: dict) -> None:
             st.caption(text[:500] + ("…" if len(text) > 500 else ""))
 
 
+VERIFICATION_STYLE = {
+    "verified": (":material/verified:", "green", "Verified"),
+    "wrong_citation": (":material/swap_horiz:", "orange", "Proof on another page"),
+    "partial": (":material/rule:", "orange", "Partly supported"),
+    "unsupported": (":material/report:", "red", "Not found in the source"),
+}
+
+
+def show_verification(message: dict) -> None:
+    """Sentence-by-sentence proof: each claim of the answer checked against its source."""
+    check = message.get("verification")
+    if message.get("abstained") or not check or not check.get("checked"):
+        return
+    verified, checked = check["verified"], check["checked"]
+    if verified == checked:
+        st.badge(f"{verified}/{checked} sentences verified against the sources",
+                 icon=":material/verified:", color="green")
+    else:
+        st.badge(f"{verified}/{checked} sentences verified · check the others",
+                 icon=":material/report:", color="orange")
+    with st.expander("Proof for each sentence", icon=":material/fact_check:"):
+        for claim in check["claims"]:
+            icon, color, label = VERIFICATION_STYLE[claim["status"]]
+            st.badge(label, icon=icon, color=color)  # type: ignore[arg-type]
+            st.markdown(claim["text"])
+            evidence = claim["evidence"]
+            if claim["status"] == "unsupported" and claim["missing_facts"]:
+                st.caption("Not in the cited passage: " + ", ".join(claim["missing_facts"]))
+            elif evidence["sentence"]:
+                where = f"{evidence['source']} · page {evidence['page']}"
+                if claim["status"] == "wrong_citation":
+                    where = f"found in {where}, not in the cited passage"
+                st.caption(f"« {evidence['sentence'][:300]} » — {where}")
+
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
@@ -94,6 +129,7 @@ for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
         if message["role"] == "assistant":
+            show_verification(message)
             show_sources(message)
 
 question = st.chat_input("Ask a question…")
@@ -124,5 +160,6 @@ if question:
         else:
             placeholder.markdown(result["answer"])
             message = {"role": "assistant", "content": result["answer"], **result}
+            show_verification(message)
             show_sources(message)
             st.session_state.messages.append(message)

@@ -22,6 +22,14 @@ Behind the interface: grounded answers with citations, a relevance threshold bef
 a prompt-injection filter that removes sentences addressed to the AI (tested: 4/4 hidden instructions resisted), and a JSONL audit log of every question,
 upload, correction and deletion.
 
+**Verified answers (sentence-level proof).** Most RAG assistants show a source but never check that
+it says what the answer says. DocuMind checks every sentence of the answer against the passage it cites
+(`src/verification.py`): the meaning must match (cosine similarity of `nomic-embed-text` embeddings,
+≥ 0.75) and every number, date or code of the sentence must appear in that passage. Under each answer a
+badge shows "3/3 sentences verified"; the details give, for each sentence, the exact source sentence and
+page, or flag it as *proof on another page* (wrong citation), *partly supported* or *not found in the
+source* (with the missing value). It reuses the local embedding model and adds about 0.6 s per answer.
+
 For the project defence, two technical pages are kept out of the menu but reachable by URL:
 `/classifier` (model comparison, confusion matrix, training data, retraining, index maintenance) and
 `/evaluation` (measured RAG results and run comparison).
@@ -139,6 +147,13 @@ What changed and why is documented with ablation runs (`results/eval/ablation_*.
 passages instead of 3 fixed cross-document questions; numbered citations raised citation accuracy;
 citation accuracy varies between runs (76% and 64% on two runs with identical retrieved passages: the 3B model does not always follow the citation format); nomic task prefixes were tested and **rejected** (Recall@5 100% → 96%); cosine vs L2 gives identical
 rankings (normalized embeddings).
+
+### Answer verification (same 30 questions)
+
+[Run report](results/eval/verification.md). On the 24 answered questions whose answer was checked:
+**6 of 7 answers with a wrong citation were flagged**, **0 of 16 correct answers were flagged** (no false
+alarm), both wrong answers were flagged, and 82% of the 39 sentences were verified. The thresholds were
+calibrated on these same questions, so the figures are optimistic until measured on new questions.
 
 ### Document classifier
 

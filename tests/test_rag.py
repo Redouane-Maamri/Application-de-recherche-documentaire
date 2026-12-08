@@ -76,6 +76,8 @@ def fake_backend(monkeypatch, tmp_path):
     monkeypatch.setattr(rag.ollama, "chat", fake_chat)
     monkeypatch.setattr(rag, "search_chunks", lambda *a, **k: list(PASSAGES))
     monkeypatch.setattr(rag, "log_event", lambda *a, **k: None)
+    monkeypatch.setattr(rag, "verify_answer",
+                        lambda raw, used: {"claims": [], "checked": 1, "verified": 1, "score": 1.0})
     return calls
 
 
@@ -93,6 +95,25 @@ def test_answer_question_abstains_without_llm_when_passages_are_far(fake_backend
     result = rag.answer_question("What is the price?")
     assert result["abstained"] and result["answer"] == rag.NOT_FOUND_EN
     assert fake_backend["chat"] == 0
+
+
+def test_answer_question_attaches_the_sentence_check(fake_backend):
+    result = rag.answer_question("How long does the battery last?")
+    assert result["verification"]["verified"] == 1
+
+
+def test_a_failing_check_never_blocks_the_answer(fake_backend, monkeypatch):
+    def broken(raw, used):
+        raise ConnectionError("Ollama down")
+
+    monkeypatch.setattr(rag, "verify_answer", broken)
+    result = rag.answer_question("How long does the battery last?")
+    assert result["answer"] and result["verification"] is None
+
+
+def test_the_sentence_check_can_be_turned_off(fake_backend, monkeypatch):
+    monkeypatch.setattr(rag, "settings", rag.settings.__class__(verify_answers=False))
+    assert rag.answer_question("How long does the battery last?")["verification"] is None
 
 
 def test_answer_question_rejects_empty_question():

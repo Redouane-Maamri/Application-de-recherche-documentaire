@@ -120,9 +120,10 @@ def evaluate_question(question: dict, retrieval_only: bool) -> dict:
         answer = result["answer"]
         context_sources = [(s["source"], s["page"]) for s in result["sources"]]
         abstained = result.get("abstained", False)
+        verification = result.get("verification")
         error = None
     except Exception as exc:  # keep evaluating the other questions
-        answer, context_sources, abstained = "", [], False
+        answer, context_sources, abstained, verification = "", [], False, None
         error = f"{type(exc).__name__}: {exc}"
     generation_s = time.perf_counter() - started
 
@@ -133,6 +134,7 @@ def evaluate_question(question: dict, retrieval_only: bool) -> dict:
         "context_sources": sorted(set(context_sources)),
         "generation_s": round(generation_s, 2),
         "abstained": abstained,
+        "verification": verification,
     })
 
     return score_answer(record, question)
@@ -213,6 +215,8 @@ def summarize(records: list[dict], retrieval_only: bool) -> dict:
         "latency_s_p95": metrics.percentile(latencies, 95),
     }
 
+    summary["verification"] = summarize_verification(answerable)
+
     by_type = defaultdict(list)
     for record in records:
         by_type[record["type"]].append(record)
@@ -222,6 +226,29 @@ def summarize(records: list[dict], retrieval_only: bool) -> dict:
     }
 
     return summary
+
+
+def summarize_verification(answerable: list[dict]) -> dict | None:
+    """How well the sentence check separates good answers from wrong citations."""
+    checked = [r for r in answerable if (r.get("verification") or {}).get("checked")]
+    if not checked:
+        return None
+
+    def flagged(record: dict) -> bool:  # at least one sentence not verified
+        return record["verification"]["verified"] < record["verification"]["checked"]
+
+    wrong = [r for r in checked if not r.get("citation_correct")]
+    right = [r for r in checked if r.get("citation_correct") and r.get("correct")]
+    claims = [c for r in checked for c in r["verification"]["claims"]]
+    return {
+        "answers_checked": len(checked),
+        "sentences_checked": len(claims),
+        "sentences_verified": metrics.mean([float(c["status"] == "verified") for c in claims]),
+        "wrong_citation_answers": len(wrong),
+        "wrong_citations_flagged": metrics.mean([float(flagged(r)) for r in wrong]),
+        "correct_answers": len(right),
+        "false_alarms": metrics.mean([float(flagged(r)) for r in right]),
+    }
 
 
 def config_snapshot(use_distractors: bool) -> dict:

@@ -11,6 +11,7 @@ import ollama
 from src.documind.audit import log_event
 from src.documind.config import settings
 from src.vector_store import call_ollama, get_collection, search_chunks
+from src.verification import verify_answer
 
 CHAT_MODEL = settings.chat_model
 
@@ -177,6 +178,16 @@ def _public(passage: dict) -> dict:
     }
 
 
+def _verify(raw_answer: str, used: list[dict]) -> dict | None:
+    """Sentence-level proof of the answer; never blocks the answer if it fails."""
+    if not settings.verify_answers:
+        return None
+    try:
+        return verify_answer(raw_answer, used)
+    except Exception:  # Ollama hiccup: the answer is still shown, without the check
+        return None
+
+
 def answer_question(
     question: str,
     n_results: int | None = None,
@@ -266,6 +277,7 @@ def answer_question(
             "abstained": False,
             "truncated": truncated,
         }
+        result["verification"] = _verify(raw_answer, used)
 
     result["latency_s"] = round(time.perf_counter() - started, 2)
     result["best_distance"] = best_distance
@@ -283,6 +295,8 @@ def answer_question(
         truncated=result["truncated"],
         cited=[(p["source"], p["page"]) for p in cited_passages],
         latency_s=result["latency_s"],
+        verified=(result.get("verification") or {}).get("verified"),
+        checked=(result.get("verification") or {}).get("checked"),
         model=settings.chat_model,
     )
 

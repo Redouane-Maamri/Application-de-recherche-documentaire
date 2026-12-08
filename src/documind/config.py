@@ -72,6 +72,8 @@ class Settings:
     temperature: float = field(default_factory=lambda: _env_float("DOCUMIND_TEMPERATURE", 0.1))
     # ~3,000 tokens of context leaves room for the prompt and the answer in num_ctx.
     max_context_chars: int = field(default_factory=lambda: _env_int("DOCUMIND_MAX_CONTEXT_CHARS", 9000))
+    # Check every sentence of the answer against the passage it cites (src/verification.py).
+    verify_answers: bool = field(default_factory=lambda: _env_bool("DOCUMIND_VERIFY_ANSWERS", True))
 
     # Upload guardrails
     max_file_mb: int = field(default_factory=lambda: _env_int("DOCUMIND_MAX_FILE_MB", 25))
